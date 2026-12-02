@@ -3,7 +3,7 @@
 #include "../util.h"
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_widget_RadioButton.h"
+#include "generated_headers/android_widget_RadioButton.h"
 #include "jni.h"
 
 static void on_checked_state_changed(GObject *self, GParamSpec *pspec, WrapperWidget *wrapper)

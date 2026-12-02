@@ -2,7 +2,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_location_LocationManager.h"
+#include "generated_headers/android_location_LocationManager.h"
 
 static void location_updated(
     XdpPortal *self,

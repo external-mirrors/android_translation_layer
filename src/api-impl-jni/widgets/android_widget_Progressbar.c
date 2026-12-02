@@ -6,7 +6,7 @@
 
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_widget_ProgressBar.h"
+#include "generated_headers/android_widget_ProgressBar.h"
 
 JNIEXPORT jlong JNICALL Java_android_widget_ProgressBar_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
 {

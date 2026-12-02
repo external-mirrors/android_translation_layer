@@ -3,7 +3,7 @@
 
 #include "../defines.h"
 
-#include "../generated_headers/android_view_RenderNode.h"
+#include "generated_headers/android_view_RenderNode.h"
 
 JNIEXPORT jlong JNICALL Java_android_view_RenderNode_nativeCreateSnapshot(JNIEnv *env, jobject this)
 {

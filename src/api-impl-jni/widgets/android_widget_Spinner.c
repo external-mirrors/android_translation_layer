@@ -6,8 +6,8 @@
 #include "AdapterView.h"
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_view_View.h"
-#include "../generated_headers/android_widget_Spinner.h"
+#include "generated_headers/android_view_View.h"
+#include "generated_headers/android_widget_Spinner.h"
 
 static void range_list_model_init(RangeListModel *list_model) {}
 static void range_list_model_class_init(RangeListModelClass *class) {}

@@ -3,7 +3,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_text_Layout.h"
+#include "generated_headers/android_text_Layout.h"
 #include "../graphics/AndroidPaint.h"
 
 extern GtkWidget *window;

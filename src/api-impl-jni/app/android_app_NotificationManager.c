@@ -6,7 +6,7 @@
 
 #include "mpris-dbus.h"
 
-#include "../generated_headers/android_app_NotificationManager.h"
+#include "generated_headers/android_app_NotificationManager.h"
 
 #define MPRIS_BUS_NAME_PREFIX "org.mpris.MediaPlayer2."
 #define MPRIS_OBJECT_NAME     "/org/mpris/MediaPlayer2"

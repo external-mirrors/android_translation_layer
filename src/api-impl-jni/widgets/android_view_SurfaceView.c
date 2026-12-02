@@ -6,7 +6,7 @@
 #include "WrapperWidget.h"
 #include "marshal.h"
 
-#include "../generated_headers/android_view_SurfaceView.h"
+#include "generated_headers/android_view_SurfaceView.h"
 #include "android_view_SurfaceView.h"
 
 G_DEFINE_TYPE(SurfaceViewWidget, surface_view_widget, GTK_TYPE_WIDGET)

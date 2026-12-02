@@ -3,7 +3,8 @@ project('android_translation_layer', ['c', 'java'], default_options: ['b_lundef=
 gnome = import('gnome')
 fs = import('fs')
 
-incdir_dep = declare_dependency(include_directories: '.')
+# this is where generated headers live (relative to builddir)
+incdir_dep = declare_dependency(include_directories: ['.', 'src/api-impl/'])
 add_project_dependencies(incdir_dep, language: 'c')
 
 cc = meson.get_compiler('c')
@@ -54,6 +55,14 @@ if layer_shell_dep.found()
   add_project_arguments('-DATL_HAS_OSK', language: 'c')
 endif
 
+# tools
+
+subdir('tools/jni_header_gen')
+
+subdir('tools/jni_upcall_gen')
+
+jni_headers_target = []
+
 # hax.jar
 subdir('src/api-impl')
 
@@ -95,8 +104,8 @@ install_data([
              ],
              install_dir: join_paths(get_option('prefix'), get_option('datadir')) + '/atl/system/etc')
 
-#tools
-subdir('tools/jni_upcall_gen')
+# generated jni headers and upcall wrappers
+jni_headers = declare_dependency(sources: jni_headers_target)
 
 upcalls_header_tgt = custom_target('upcalls.h', input: [hax_jar, 'extern_upcalls.txt'], output: ['upcalls.h'],
                                    command: [jni_upcall_gen[0], '--jar-file', '@INPUT0@', '-d', meson.current_build_dir()+'/upcalls.h',
@@ -244,7 +253,7 @@ libtranslationlayer_so = shared_library('translation_layer_main', [
                                                                   	dependency('gtk4', version: '>=4.14'), dependency('gl'), dependency('egl'), dependency('wayland-client'), dependency('jni'),
                                                                   	dependency('libportal'), dependency('sqlite3'), dependency('libavcodec', version: '>=59'), dependency('libdrm'),
                                                                   	dependency('gudev-1.0'), dependency('libswscale'), dependency('webkitgtk-6.0'), dependency('libsecret-1'), dependency('speech-dispatcher'),
-                                                                        libart_dep, wayland_protos_dep, upcalls_header
+                                                                        libart_dep, wayland_protos_dep, upcalls_header, jni_headers
                                                                   ],
                                                                   link_with: [ libandroid_so ],
                                                                   link_args: [
@@ -268,7 +277,8 @@ executable('android-translation-layer', [
                                         include_directories: shared_includes_dir,
                                         install: true,
                                         dependencies: [
-                                        	dependency('gtk4'), dependency('jni'), declare_dependency(link_with: libtranslationlayer_so), libart_dep, dependency('dl'), libdl_bio_dep, libc_bio_dep, dependency('libportal'), dependency('fontconfig'), upcalls_header
+                                        	declare_dependency(link_with: libtranslationlayer_so), dependency('gtk4'), dependency('jni'), dependency('dl'), dependency('libportal'), dependency('fontconfig'),
+                                        	libart_dep, libdl_bio_dep, libc_bio_dep, upcalls_header, jni_headers
                                         ],
                                         link_args: [
                                         	'-rdynamic'

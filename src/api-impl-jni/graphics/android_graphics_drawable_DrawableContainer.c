@@ -1,7 +1,7 @@
 #include <gdk/gdk.h>
 
 #include "../defines.h"
-#include "../generated_headers/android_graphics_drawable_DrawableContainer.h"
+#include "generated_headers/android_graphics_drawable_DrawableContainer.h"
 
 struct _ContainerPaintable {
 	GObject parent_instance;

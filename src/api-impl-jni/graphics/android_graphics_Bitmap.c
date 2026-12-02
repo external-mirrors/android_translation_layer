@@ -5,7 +5,7 @@
 #include "gdk/gdk.h"
 #include "glib.h"
 
-#include "../generated_headers/android_graphics_Bitmap.h"
+#include "generated_headers/android_graphics_Bitmap.h"
 
 JNIEXPORT jlong JNICALL Java_android_graphics_Bitmap_native_1create_1snapshot(JNIEnv *env, jclass class, jlong texture_ptr)
 {

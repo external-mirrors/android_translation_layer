@@ -3,7 +3,7 @@
 #include "../defines.h"
 #include "audio.h"
 
-#include "../generated_headers/android_media_AudioRecord.h"
+#include "generated_headers/android_media_AudioRecord.h"
 
 JNIEXPORT jlong JNICALL Java_android_media_AudioRecord_native_1constructor(JNIEnv *env, jobject this, jint streamType, jint rate, jint channel_config, jint audioFormat, jint buffer_size)
 {

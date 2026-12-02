@@ -15,7 +15,7 @@
 #include "../defines.h"
 #include "../util.h"
 
-#include "../generated_headers/android_content_Context.h"
+#include "generated_headers/android_content_Context.h"
 
 #include "android_content_Context.h"
 

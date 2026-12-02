@@ -6,8 +6,8 @@
 #include "../views/AndroidLayout.h"
 #include "../widgets/WrapperWidget.h"
 
-#include "../generated_headers/android_view_View.h"
-#include "../generated_headers/android_view_ViewGroup.h"
+#include "generated_headers/android_view_View.h"
+#include "generated_headers/android_view_ViewGroup.h"
 
 JNIEXPORT void JNICALL Java_android_view_ViewGroup_native_1addView(JNIEnv *env, jobject this, jlong widget, jlong child, jint index, jobject layout_params)
 {

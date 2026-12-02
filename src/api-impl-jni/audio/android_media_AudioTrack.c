@@ -8,7 +8,7 @@
 #include "../util.h"
 #include "audio.h"
 
-#include "../generated_headers/android_media_AudioTrack.h"
+#include "generated_headers/android_media_AudioTrack.h"
 
 JNIEXPORT void JNICALL Java_android_media_AudioTrack_native_1constructor(JNIEnv *env, jobject this, jint streamType, jint rate, jint channel_config, jint audioFormat, jint buffer_size, jint mode)
 {

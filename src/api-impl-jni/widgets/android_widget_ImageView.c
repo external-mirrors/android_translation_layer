@@ -5,7 +5,7 @@
 
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_widget_ImageView.h"
+#include "generated_headers/android_widget_ImageView.h"
 
 #define SCALE_TYPE_MATRIX        0
 #define SCALE_TYPE_FIT_XY        1

@@ -2,7 +2,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_view_ViewTreeObserver.h"
+#include "generated_headers/android_view_ViewTreeObserver.h"
 
 static void on_global_layout_callback(GdkFrameClock *clock, jobject view_tree_observer)
 {

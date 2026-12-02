@@ -4,7 +4,7 @@
 #include "../util.h"
 #include "jni.h"
 
-#include "../generated_headers/android_view_inputmethod_InputMethodManager.h"
+#include "generated_headers/android_view_inputmethod_InputMethodManager.h"
 
 static jobject connection;
 

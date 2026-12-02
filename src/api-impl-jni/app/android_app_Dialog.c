@@ -3,7 +3,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_app_Dialog.h"
+#include "generated_headers/android_app_Dialog.h"
 
 /* main app window */
 extern GtkWindow *window;

@@ -3,7 +3,7 @@
 #include "../defines.h"
 #include "../util.h"
 
-#include "../generated_headers/android_widget_PopupMenu.h"
+#include "generated_headers/android_widget_PopupMenu.h"
 
 JNIEXPORT jlong JNICALL Java_android_widget_PopupMenu_native_1init(JNIEnv *env, jobject this)
 {

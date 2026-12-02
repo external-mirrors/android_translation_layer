@@ -5,7 +5,7 @@
 
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_widget_ImageButton.h"
+#include "generated_headers/android_widget_ImageButton.h"
 
 JNIEXPORT jlong JNICALL Java_android_widget_ImageButton_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
 {

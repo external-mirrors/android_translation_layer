@@ -8,7 +8,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_atl_ATLKeyboardDialog.h"
+#include "generated_headers/android_atl_ATLKeyboardDialog.h"
 
 #define DEBUG(fmt, ...) android_log_printf(ANDROID_LOG_INFO, "ATLKeyboardDialog", "%s:%d: " fmt, __func__, __LINE__, ##__VA_ARGS__)
 

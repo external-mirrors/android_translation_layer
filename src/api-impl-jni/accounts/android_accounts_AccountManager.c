@@ -2,7 +2,7 @@
 
 #include "../defines.h"
 
-#include "../generated_headers/android_accounts_AccountManager.h"
+#include "generated_headers/android_accounts_AccountManager.h"
 
 static const SecretSchema account_schema = {
 	"android.accounts.Account",

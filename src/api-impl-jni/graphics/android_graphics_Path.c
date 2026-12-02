@@ -2,7 +2,7 @@
 
 #include "../defines.h"
 
-#include "../generated_headers/android_graphics_Path.h"
+#include "generated_headers/android_graphics_Path.h"
 
 JNIEXPORT jlong JNICALL Java_android_graphics_Path_native_1create_1builder(JNIEnv *env, jclass this, jlong path_ptr, jlong builder_ptr)
 {

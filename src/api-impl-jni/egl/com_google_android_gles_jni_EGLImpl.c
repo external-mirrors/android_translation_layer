@@ -5,7 +5,7 @@
 
 #include "../../libandroid/native_window.h"
 
-#include "../generated_headers/com_google_android_gles_jni_EGLImpl.h"
+#include "generated_headers/com_google_android_gles_jni_EGLImpl.h"
 
 // helpers from android source (TODO: either use GetIntArrayElements, or figure out if GetPrimitiveArrayCritical is superior and use it everywhere if so)
 static jint *get_int_array_crit(JNIEnv *env, jintArray array)

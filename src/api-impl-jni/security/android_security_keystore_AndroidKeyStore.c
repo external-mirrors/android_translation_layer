@@ -1,7 +1,7 @@
 #include <gtk/gtk.h>
 #include <libsecret/secret.h>
 
-#include "../generated_headers/android_security_keystore_AndroidKeyStore.h"
+#include "generated_headers/android_security_keystore_AndroidKeyStore.h"
 
 extern GtkWindow *window;
 

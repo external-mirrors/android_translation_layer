@@ -3,7 +3,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_atl_ATLMediaContentProvider.h"
+#include "generated_headers/android_atl_ATLMediaContentProvider.h"
 
 extern GtkWindow *window;
 

@@ -2,7 +2,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_media_MediaPlayer.h"
+#include "generated_headers/android_media_MediaPlayer.h"
 
 static void on_prepared(GtkMediaStream *media_stream)
 {

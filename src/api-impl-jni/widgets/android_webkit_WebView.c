@@ -10,8 +10,8 @@
 #include "../AssetInputStream.h"
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_view_View.h"
-#include "../generated_headers/android_webkit_WebView.h"
+#include "generated_headers/android_view_View.h"
+#include "generated_headers/android_webkit_WebView.h"
 
 static void asset_uri_scheme_request_cb(WebKitURISchemeRequest *request, gpointer user_data)
 {

@@ -4,7 +4,7 @@
 #include "../defines.h"
 #include "../util.h"
 
-#include "../generated_headers/android_graphics_BitmapFactory.h"
+#include "generated_headers/android_graphics_BitmapFactory.h"
 
 struct _JavaInputStream {
 	GInputStream parent_instance;

@@ -2,7 +2,7 @@
 #include <gio/gio.h>
 #include <stdio.h>
 
-#include "../generated_headers/android_media_AudioManager.h"
+#include "generated_headers/android_media_AudioManager.h"
 
 static void set_stream_volume(GTask *task, gpointer source_object, gpointer task_data, GCancellable *cancellable)
 {

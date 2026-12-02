@@ -5,7 +5,7 @@
 
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_widget_EditText.h"
+#include "generated_headers/android_widget_EditText.h"
 
 static void changed_cb(GtkEditable *self)
 {

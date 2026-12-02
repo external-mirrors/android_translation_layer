@@ -5,7 +5,7 @@
 
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_widget_TextView.h"
+#include "generated_headers/android_widget_TextView.h"
 
 static GtkLabel *box_get_label(JNIEnv *env, GtkWidget *box)
 {

@@ -136,7 +136,7 @@ public class TextView extends View {
 		setText(SpannableStringBuilder.valueOf(this.text).append(text, start, end));
 	}
 
-	private native final void native_set_markup(int bool);
+	private native final void native_set_markup(int value);
 
 	public native final void native_setText(String text);
 

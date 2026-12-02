@@ -1,7 +1,7 @@
 #include <sys/resource.h>
 #include <time.h>
 
-#include "../generated_headers/android_os_Process.h"
+#include "generated_headers/android_os_Process.h"
 
 JNIEXPORT jboolean JNICALL Java_android_os_Process_is64Bit(JNIEnv *env, jclass this)
 {

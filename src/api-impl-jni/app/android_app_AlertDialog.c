@@ -3,7 +3,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_app_AlertDialog.h"
+#include "generated_headers/android_app_AlertDialog.h"
 
 struct _ListEntry {
 	GObject parent;

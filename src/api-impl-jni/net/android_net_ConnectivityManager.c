@@ -3,7 +3,7 @@
 #include "../defines.h"
 #include "../util.h"
 
-#include "../generated_headers/android_net_ConnectivityManager.h"
+#include "generated_headers/android_net_ConnectivityManager.h"
 
 JNIEXPORT jboolean JNICALL Java_android_net_ConnectivityManager_isActiveNetworkMetered(JNIEnv *env, jobject this)
 {

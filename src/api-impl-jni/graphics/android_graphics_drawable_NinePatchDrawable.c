@@ -4,7 +4,7 @@
 #include "../defines.h"
 #include "NinePatchPaintable.h"
 
-#include "../generated_headers/android_graphics_drawable_NinePatchDrawable.h"
+#include "generated_headers/android_graphics_drawable_NinePatchDrawable.h"
 
 JNIEXPORT jlong JNICALL Java_android_graphics_drawable_NinePatchDrawable_nativeCreate___3BJ(JNIEnv *env, jobject this, jbyteArray chunk_array, jlong texture_ptr)
 {

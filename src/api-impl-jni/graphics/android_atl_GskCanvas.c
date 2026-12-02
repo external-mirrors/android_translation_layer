@@ -5,7 +5,7 @@
 #include "../defines.h"
 #include "AndroidPaint.h"
 
-#include "../generated_headers/android_atl_GskCanvas.h"
+#include "generated_headers/android_atl_GskCanvas.h"
 
 JNIEXPORT void JNICALL Java_android_atl_GskCanvas_native_1drawBitmap__JJIIIIJ(JNIEnv *env, jclass this_class, jlong snapshot_ptr, jlong texture_ptr, jint x, jint y, jint width, jint height, jlong paint_ptr)
 {

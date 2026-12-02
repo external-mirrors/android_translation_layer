@@ -1,7 +1,7 @@
 #include <gtk/gtk.h>
 
 #include "../defines.h"
-#include "../generated_headers/android_view_WindowManagerImpl.h"
+#include "generated_headers/android_view_WindowManagerImpl.h"
 #include "gdk/gdk.h"
 #include "glib-object.h"
 

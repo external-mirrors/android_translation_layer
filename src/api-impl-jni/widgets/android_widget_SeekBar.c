@@ -6,7 +6,7 @@
 
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_widget_SeekBar.h"
+#include "generated_headers/android_widget_SeekBar.h"
 #include "jni.h"
 
 JNIEXPORT jlong JNICALL Java_android_widget_SeekBar_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)

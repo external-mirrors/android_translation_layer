@@ -31,7 +31,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_database_sqlite_SQLiteConnection.h"
+#include "generated_headers/android_database_sqlite_SQLiteConnection.h"
 #include "android_database_SQLiteCommon.h"
 
 enum {

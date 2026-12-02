@@ -6,7 +6,7 @@
 #include "AndroidPaint.h"
 #include "pango/pango-font.h"
 
-#include "../generated_headers/android_graphics_Paint.h"
+#include "generated_headers/android_graphics_Paint.h"
 
 JNIEXPORT jlong JNICALL Java_android_graphics_Paint_native_1create(JNIEnv *env, jclass clazz)
 {

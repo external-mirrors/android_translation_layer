@@ -2,7 +2,7 @@
 #include <string.h>
 
 #include "../defines.h"
-#include "../generated_headers/android_content_ContentResolver.h"
+#include "generated_headers/android_content_ContentResolver.h"
 
 JNIEXPORT void JNICALL Java_android_content_ContentResolver_native_1query_1file_1info(JNIEnv *env, jclass clazz, jstring path_jstr, jobjectArray attributes, jobjectArray results)
 {

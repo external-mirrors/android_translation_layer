@@ -5,7 +5,7 @@
 
 #include "../defines.h"
 
-#include "../generated_headers/android_graphics_Region.h"
+#include "generated_headers/android_graphics_Region.h"
 
 #ifndef MAX
 	#define MAX(a, b) ((a) > (b) ? (a) : (b))

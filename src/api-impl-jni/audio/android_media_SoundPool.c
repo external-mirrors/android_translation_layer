@@ -1,7 +1,7 @@
 #include <gtk/gtk.h>
 
 #include "../defines.h"
-#include "../generated_headers/android_media_SoundPool.h"
+#include "generated_headers/android_media_SoundPool.h"
 
 JNIEXPORT jlong JNICALL Java_android_media_SoundPool_native_1constructor(JNIEnv *env, jclass)
 {

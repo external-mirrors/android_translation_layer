@@ -1,6 +1,6 @@
 #include <glib.h>
 
-#include "../generated_headers/android_atl_GVariantBuilderParcel.h"
+#include "generated_headers/android_atl_GVariantBuilderParcel.h"
 
 JNIEXPORT void JNICALL Java_android_atl_GVariantBuilderParcel_native_1writeByte(JNIEnv *env, jclass clazz, jlong builder_ptr, jbyte value)
 {

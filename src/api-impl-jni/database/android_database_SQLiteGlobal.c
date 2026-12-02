@@ -25,7 +25,7 @@
 
 #include <sqlite3.h>
 
-#include "../generated_headers/android_database_sqlite_SQLiteGlobal.h"
+#include "generated_headers/android_database_sqlite_SQLiteGlobal.h"
 
 // Limit heap to 8MB for now.  This is 4 times the maximum cursor window
 // size, as has been used by the original code in SQLiteDatabase for

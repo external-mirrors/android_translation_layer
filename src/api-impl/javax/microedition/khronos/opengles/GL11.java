@@ -315,24 +315,24 @@ public interface GL11 extends GL10 {
 	    java.nio.IntBuffer params);
 
 	void glGetTexEnviv(
-	    int env,
+	    int target,
 	    int pname,
 	    int[] params,
 	    int offset);
 
 	void glGetTexEnviv(
-	    int env,
+	    int target,
 	    int pname,
 	    java.nio.IntBuffer params);
 
 	void glGetTexEnvxv(
-	    int env,
+	    int target,
 	    int pname,
 	    int[] params,
 	    int offset);
 
 	void glGetTexEnvxv(
-	    int env,
+	    int target,
 	    int pname,
 	    java.nio.IntBuffer params);
 

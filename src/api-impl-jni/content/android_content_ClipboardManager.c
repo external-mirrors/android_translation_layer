@@ -3,7 +3,7 @@
 #include "../defines.h"
 #include "../util.h"
 
-#include "../generated_headers/android_content_ClipboardManager.h"
+#include "generated_headers/android_content_ClipboardManager.h"
 
 extern GtkWindow *window; // TODO: get this in a better way
 

@@ -4,7 +4,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_hardware_SensorManager.h"
+#include "generated_headers/android_hardware_SensorManager.h"
 
 struct iio_accel_files {
 	GString *in_accel_x_raw;

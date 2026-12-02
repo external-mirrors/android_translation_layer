@@ -2,7 +2,7 @@
 #include <libportal/portal.h>
 
 #include "../defines.h"
-#include "../generated_headers/android_app_WallpaperManager.h"
+#include "generated_headers/android_app_WallpaperManager.h"
 
 static void wallpaper_ready_cb(GObject *source, GAsyncResult *res, gpointer user_data)
 {

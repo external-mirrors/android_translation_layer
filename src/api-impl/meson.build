@@ -864,7 +864,6 @@ java_args = [
 	'-encoding', 'UTF-8',
 	'-Xlint:-deprecation', # we implement deprecated APIs
 	'-parameters', # include parameter names in the class files (needed by upcall wrapper generator)
-	'-h', join_paths(dir_base, 'src/api-impl-jni/generated_headers')
 ]
 
 ant = find_program('ant', required: false)
@@ -887,3 +886,24 @@ else
 	hax_jar = jar('hax', srcs,
 	              java_args: java_args)
 endif
+
+# jni
+
+classnames = []
+output_filenames = []
+
+foreach srcfile : srcs
+	classname = srcfile.split('.')[0].replace('/', '.')
+	classnames += classname
+	output_filenames += classname.replace('.', '_')+'.h'
+endforeach
+
+jni_headers_target += custom_target('jni_headers_target',
+                                input: [hax_jar],
+                                depend_files: [srcfile],
+                                build_subdir: 'generated_headers',
+                                output: [output_filenames],
+                                command: [jni_header_gen[0], '--jar-file', '@INPUT0@',
+                                          '-d', meson.current_build_dir()+'/generated_headers',
+                                          '--classpath', bootclasspath, classnames],
+)

@@ -3,8 +3,8 @@
 
 #include "mpris-dbus.h"
 
-#include "../generated_headers/android_media_session_MediaSession.h"
-#include "../generated_headers/android_os_SystemClock.h"
+#include "generated_headers/android_media_session_MediaSession.h"
+#include "generated_headers/android_os_SystemClock.h"
 
 #define MPRIS_OBJECT_NAME "/org/mpris/MediaPlayer2"
 

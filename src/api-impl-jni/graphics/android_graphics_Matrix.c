@@ -4,7 +4,7 @@
 #include "../defines.h"
 #include "../util.h"
 
-#include "../generated_headers/android_graphics_Matrix.h"
+#include "generated_headers/android_graphics_Matrix.h"
 
 JNIEXPORT jlong JNICALL Java_android_graphics_Matrix_native_1create(JNIEnv *env, jclass class, jlong src)
 {

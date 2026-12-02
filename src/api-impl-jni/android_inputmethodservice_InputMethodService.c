@@ -13,7 +13,7 @@
 
 #include "defines.h"
 #include "util.h"
-#include "generated_headers/android_inputmethodservice_InputMethodService_ATLInputConnection.h"
+#include "generated_headers/android_inputmethodservice_InputMethodService.h"
 
 #define INFO(x...)      android_log_printf(ANDROID_LOG_INFO, "ATLKeyboardIMS", x)
 #define DEBUG(fmt, ...) android_log_printf(ANDROID_LOG_DEBUG, "ATLKeyboardIMS", "%s:%d: " fmt, __func__, __LINE__, ##__VA_ARGS__)

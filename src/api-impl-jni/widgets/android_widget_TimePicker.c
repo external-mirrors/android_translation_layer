@@ -5,7 +5,7 @@
 
 #include "WrapperWidget.h"
 
-#include "../generated_headers/android_widget_Button.h"
+#include "generated_headers/android_widget_Button.h"
 
 static gboolean transform_spin_txt_cb(GtkSpinButton *widget, gpointer user_data G_GNUC_UNUSED)
 {

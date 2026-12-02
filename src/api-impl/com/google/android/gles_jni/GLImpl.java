@@ -1303,7 +1303,7 @@ public class GLImpl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack {
 	// C function void glGetTexEnviv ( GLenum env, GLenum pname, GLint *params )
 
 	public native void glGetTexEnviv(
-	    int env,
+	    int target,
 	    int pname,
 	    int[] params,
 	    int offset);
@@ -1311,14 +1311,14 @@ public class GLImpl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack {
 	// C function void glGetTexEnviv ( GLenum env, GLenum pname, GLint *params )
 
 	public native void glGetTexEnviv(
-	    int env,
+	    int target,
 	    int pname,
 	    java.nio.IntBuffer params);
 
 	// C function void glGetTexEnvxv ( GLenum env, GLenum pname, GLfixed *params )
 
 	public native void glGetTexEnvxv(
-	    int env,
+	    int target,
 	    int pname,
 	    int[] params,
 	    int offset);
@@ -1326,7 +1326,7 @@ public class GLImpl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack {
 	// C function void glGetTexEnvxv ( GLenum env, GLenum pname, GLfixed *params )
 
 	public native void glGetTexEnvxv(
-	    int env,
+	    int target,
 	    int pname,
 	    java.nio.IntBuffer params);
 

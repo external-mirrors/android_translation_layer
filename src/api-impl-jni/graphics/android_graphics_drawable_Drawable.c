@@ -2,7 +2,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_graphics_drawable_Drawable.h"
+#include "generated_headers/android_graphics_drawable_Drawable.h"
 
 JNIEXPORT jlong JNICALL Java_android_graphics_drawable_Drawable_native_1paintable_1from_1path(JNIEnv *env, jclass class, jstring pathStr)
 {

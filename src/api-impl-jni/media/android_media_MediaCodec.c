@@ -23,7 +23,7 @@
 
 #include "../defines.h"
 #include "../util.h"
-#include "../generated_headers/android_media_MediaCodec.h"
+#include "generated_headers/android_media_MediaCodec.h"
 #include "../../libandroid/native_window.h"
 #include "../widgets/android_view_SurfaceView.h"
 #include "jni.h"

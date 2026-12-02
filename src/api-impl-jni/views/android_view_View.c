@@ -9,8 +9,8 @@
 #include "../views/AndroidLayout.h"
 #include "../widgets/WrapperWidget.h"
 
-#include "../generated_headers/android_view_MotionEvent.h"
-#include "../generated_headers/android_view_View.h"
+#include "generated_headers/android_view_MotionEvent.h"
+#include "generated_headers/android_view_View.h"
 
 #define JAVA_ENUM_CLASS android_view_MotionEvent
 enum {
