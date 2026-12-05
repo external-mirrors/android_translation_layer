@@ -1,0 +1,3 @@
+srcs = files([
+	'SubtypeCheckPlugin.java'
+])

@@ -101,6 +101,7 @@ srcs = [
 	'android/atl/ATLToggles.java',
 	'android/atl/EarlyPackageParser.java',
 	'android/atl/annotation/Export.java',
+	'android/atl/annotation/p.java',
 	'android/atl/GskCanvas.java',
 	'android/atl/GVariantBuilderParcel.java',
 	'android/atl/GVariantIterParcel.java',
@@ -860,6 +861,7 @@ srcs = [
 ]
 java_args = [
 	'-bootclasspath', bootclasspath,
+	'-Xplugin:SubtypeCheck',
 	'-source', '1.8', '-target', '1.8',
 	'-encoding', 'UTF-8',
 	'-Xlint:-deprecation', # we implement deprecated APIs
@@ -870,12 +872,14 @@ ant = find_program('ant', required: false)
 
 if ant.found()
 	hax_jar = custom_target('hax',
+				input: [ javac_annotation_typecheck ], # used for javac plugins
 	                        output: 'hax.jar',
 	                        command: [ant,
 	                                 '-buildfile', files('build.xml'),
 	                                 '-Dbasedir=' + builddir_base,
 	                                 '-Dsrcdir=' + meson.current_source_dir(),
 	                                 '-Dincludes=' + ','.join(srcs),
+	                                 '-Dclasspath=@INPUT0@', # can't do @INPUT@ because we need them to be joined by `:`
 	                                 '-Djarfile=@OUTPUT@',
 	                                 '-Dbuild=@PRIVATE_DIR@',
 	                                 '-Djavaargs=' + ' '.join(java_args),
@@ -884,6 +888,7 @@ if ant.found()
 	)
 else
 	hax_jar = jar('hax', srcs,
+	              link_with: javac_annotation_typecheck, # no `plugin:` so have to use this, it adds `Class-Path` to the manifest but seems that gets ignored anyway
 	              java_args: java_args)
 endif
 

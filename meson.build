@@ -61,6 +61,8 @@ subdir('tools/jni_header_gen')
 
 subdir('tools/jni_upcall_gen')
 
+subdir('tools/javac_annotation_typecheck')
+
 jni_headers_target = []
 
 # hax.jar
