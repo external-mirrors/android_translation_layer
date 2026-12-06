@@ -23,10 +23,12 @@ import gnu.getopt.LongOpt;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
+import org.objectweb.asm.TypeReference;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.ParameterNode;
+import org.objectweb.asm.tree.TypeAnnotationNode;
 
 public class JNIHeaderGenerator {
 	private static PrintStream out = System.out;
@@ -244,7 +246,7 @@ public class JNIHeaderGenerator {
 		for (MethodNode m : classNode.methods) {
 			if ((m.access & Opcodes.ACC_NATIVE) != 0) {
 				printPrototype(builder, className, m.access, m.name, m.desc, m.parameters,
-						overloadCounts.get(m.name) > 1);
+				               m.invisibleTypeAnnotations, overloadCounts.get(m.name) > 1);
 			}
 		}
 
@@ -260,7 +262,7 @@ public class JNIHeaderGenerator {
 	}
 
 	private static void printPrototype(StringBuilder builder, String className, int access, String name,
-			String descriptor, List<ParameterNode> args, boolean needsDisambiguation) {
+			String descriptor, List<ParameterNode> args, List<TypeAnnotationNode> invisibleTypeAnnotations, boolean needsDisambiguation) {
 		String mangledName = String.format("Java_%s_%s", jniMangle(className), jniMangle(name));
 		if (needsDisambiguation) {
 			String paramsDesc = descriptor.substring(descriptor.indexOf("(") + 1,
@@ -268,17 +270,52 @@ public class JNIHeaderGenerator {
 			mangledName += "__" + jniMangle(paramsDesc);
 		}
 
-		String retType = toJniType(Type.getReturnType(descriptor));
+		Type returnType = Type.getReturnType(descriptor);
+		Type[] argTypes = Type.getArgumentTypes(descriptor);
+		int numArgs = argTypes.length;
+
+		/* process pointer annotations */
+		String returnPointerType = null;
+		String[] pointerTypes = new String[numArgs]; /* guaranteed null initalized */
+
+		if (invisibleTypeAnnotations != null) {
+			for (TypeAnnotationNode annotation : invisibleTypeAnnotations) {
+				if (annotation.desc.equals("Landroid/atl/annotation/p;")) {
+					String pointerType;
+					if (annotation.values != null && annotation.values.size() == 2 && annotation.values.get(0).equals("value"))
+						pointerType = (String)annotation.values.get(1);
+					else
+						throw new AssertionError("invalid p annotation while processing method " + className + "." + name + " (annotation.values: " + annotation.values + ")");
+
+					TypeReference ref = new TypeReference(annotation.typeRef);
+					switch (ref.getSort()) {
+						case TypeReference.METHOD_RETURN:
+							if (returnType.getSort() != Type.LONG)
+								throw new AssertionError("invalid p annotation while processing method " + className + "." + name + " (type must be long, was: " + returnType + ")");
+							returnPointerType = pointerType;
+							break;
+						case TypeReference.METHOD_FORMAL_PARAMETER:
+							int paramIndex = ref.getFormalParameterIndex();
+							if (argTypes[paramIndex].getSort() != Type.LONG)
+								throw new AssertionError("invalid p annotation while processing method " + className + "." + name + " (type must be long, was: " + argTypes[paramIndex] + ")");
+							pointerTypes[paramIndex] = pointerType;
+							break;
+					}
+				}
+			}
+		}
+
+		String retType = (returnPointerType == null) ? toJniType(returnType) : returnPointerType;
 
 		StringBuilder params = new StringBuilder("JNIEnv *env");
 		params.append(((access & Opcodes.ACC_STATIC) != 0) ? ", jclass this" : ", jobject this");
-		Type[] argTypes = Type.getArgumentTypes(descriptor);
 		if (argTypes.length > 0) {
 			/* null args means the jar was compiled without `-parameters` */
 			assert (args == null || argTypes.length == args.size());
 			for (int i = 0; i < argTypes.length; i++) {
+				String argType = (pointerTypes[i] == null) ? toJniType(argTypes[i]) : pointerTypes[i];
 				String argName = (args != null) ? args.get(i).name : "_arg" + i;
-				params.append(String.format(", %s %s", toJniType(argTypes[i]), argName));
+				params.append(String.format(", %s %s", argType, argName));
 			}
 		}
 		builder.append(String.format("JNIEXPORT %s JNICALL %s(%s);\n",
