@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.Application;
 import android.app.ContextImpl;
 import android.app.Service;
+import android.atl.annotation.p;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageParser;
@@ -312,7 +313,7 @@ public final class ATLLoadedApp {
 		}
 	}
 
-	public long getNativeWindow() {
+	public @p("GtkWindow *") long getNativeWindow() {
 		return this.application == null ? 0 : this.application.native_window;
 	}
 }

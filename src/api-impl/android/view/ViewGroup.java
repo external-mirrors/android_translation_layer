@@ -5,6 +5,7 @@ import android.animation.LayoutTransition;
 import android.annotation.UnsupportedAppUsage;
 import android.atl.GskCanvas;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
@@ -307,13 +308,13 @@ public class ViewGroup extends View implements ViewParent, ViewManager {
 		}
 	}
 
-	protected native void native_addView(long widget, long child, int index, LayoutParams params);
-	protected native void native_removeView(long widget, long child);
+	protected native void native_addView(@p("GtkWidget *") long widget, @p("GtkWidget *") long child, int index, LayoutParams params);
+	protected native void native_removeView(@p("GtkWidget *") long widget, @p("GtkWidget *") long child);
 	@Override
-	protected native void native_drawChildren(long widget, long snapshot);
-	protected native void native_drawChild(long widget, long child, long snapshot);
+	protected native void native_drawChildren(@p("GtkWidget *") long widget, long snapshot);
+	protected native void native_drawChild(@p("GtkWidget *") long widget, @p("GtkWidget *") long child, long snapshot);
 	@Override
-	protected void native_drawContent(long widget, long snapshot) {}
+	protected void native_drawContent(@p("GtkWidget *") long widget, long snapshot) {}
 
 	public View getChildAt(int index) {
 		try {
@@ -629,7 +630,7 @@ public class ViewGroup extends View implements ViewParent, ViewManager {
 		// FIXME
 	}
 
-	private native void native_offsetRect(long from_widget, long to_widget, Rect rect);
+	private native void native_offsetRect(@p("GtkWidget *") long from_widget,@p("GtkWidget *") long to_widget, Rect rect);
 
 	public final void offsetDescendantRectToMyCoords(View descendant, Rect rect) {
 		native_offsetRect(descendant.widget, widget, rect);

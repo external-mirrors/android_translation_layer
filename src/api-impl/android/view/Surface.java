@@ -1,9 +1,10 @@
 package android.view;
 
+import android.atl.annotation.p;
 import android.graphics.SurfaceTexture;
 
 public class Surface {
-	public long widget;
+	public @p("GtkWidget *") long widget;
 
 	public Surface() {}
 

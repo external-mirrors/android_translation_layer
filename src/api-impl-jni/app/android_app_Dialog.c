@@ -51,54 +51,46 @@ static void remove_touch_outside(GtkWindow *dialog)
 	g_object_set_data(G_OBJECT(dialog), "touch-outside", NULL);
 }
 
-JNIEXPORT jlong JNICALL Java_android_app_Dialog_nativeInit(JNIEnv *env, jobject this, jlong decor_view_ptr)
+JNIEXPORT GtkWindow * JNICALL Java_android_app_Dialog_nativeInit(JNIEnv *env, jobject this, GtkWidget *decor_view)
 {
-	GtkWidget *decor_view = GTK_WIDGET(_PTR(decor_view_ptr));
 	GtkWidget *dialog = gtk_window_new();
 	gtk_window_set_transient_for(GTK_WINDOW(dialog), window);
 	gtk_window_set_child(GTK_WINDOW(dialog), gtk_widget_get_parent(decor_view));
 	g_signal_connect(GTK_WINDOW(dialog), "close-request", G_CALLBACK(on_close_request), _REF(this));
-	return _INTPTR(g_object_ref(dialog));
+	return GTK_WINDOW(g_object_ref(dialog));
 }
 
-JNIEXPORT void JNICALL Java_android_app_Dialog_nativeSetTitle(JNIEnv *env, jobject this, jlong ptr, jstring title)
+JNIEXPORT void JNICALL Java_android_app_Dialog_nativeSetTitle(JNIEnv *env, jobject this, GtkWindow *dialog, jstring title)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
 	const char *nativeTitle = (*env)->GetStringUTFChars(env, title, NULL);
 	gtk_window_set_title(dialog, nativeTitle);
 	(*env)->ReleaseStringUTFChars(env, title, nativeTitle);
 }
 
-JNIEXPORT void JNICALL Java_android_app_Dialog_nativeSetContentView(JNIEnv *env, jobject this, jlong ptr, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_app_Dialog_nativeSetContentView(JNIEnv *env, jobject this, GtkWindow *dialog, GtkWidget *widget)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
-
 	gtk_window_set_child(dialog, gtk_widget_get_parent(widget));
 }
 
-JNIEXPORT void JNICALL Java_android_app_Dialog_nativeShow(JNIEnv *env, jobject this, jlong ptr)
+JNIEXPORT void JNICALL Java_android_app_Dialog_nativeShow(JNIEnv *env, jobject this, GtkWindow *dialog)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
+
 	gtk_window_present(dialog);
 }
 
-JNIEXPORT void JNICALL Java_android_app_Dialog_nativeClose(JNIEnv *env, jobject this, jlong ptr)
+JNIEXPORT void JNICALL Java_android_app_Dialog_nativeClose(JNIEnv *env, jobject this, GtkWindow *dialog)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
 	remove_touch_outside(dialog);
 	gtk_window_close(dialog);
 }
 
-JNIEXPORT jboolean JNICALL Java_android_app_Dialog_nativeIsShowing(JNIEnv *env, jobject this, jlong ptr)
+JNIEXPORT jboolean JNICALL Java_android_app_Dialog_nativeIsShowing(JNIEnv *env, jobject this, GtkWindow *dialog)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
 	return gtk_widget_is_visible(GTK_WIDGET(dialog));
 }
 
-JNIEXPORT void JNICALL Java_android_app_Dialog_nativeSetCanceledOnTouchOutside(JNIEnv *env, jobject this, jlong ptr, jboolean cancel)
+JNIEXPORT void JNICALL Java_android_app_Dialog_nativeSetCanceledOnTouchOutside(JNIEnv *env, jobject this, GtkWindow *dialog, jboolean cancel)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
 	remove_touch_outside(dialog);
 	if (!cancel)
 		return;

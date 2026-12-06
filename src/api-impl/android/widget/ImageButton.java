@@ -1,5 +1,6 @@
 package android.widget;
 
+import android.atl.annotation.p;
 import android.content.Context;
 import android.util.AttributeSet;
 
@@ -18,11 +19,11 @@ public class ImageButton extends ImageView {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 	@Override
-	protected native void native_setDrawable(long widget, long paintable);
+	protected native void native_setDrawable(@p("GtkWidget *") long widget, long paintable);
 	@Override
-	protected native void nativeSetOnClickListener(long widget);
+	protected native void nativeSetOnClickListener(@p("GtkWidget *") long widget);
 	@Override
-	protected void native_setScaleType(long widget, int scale_type) {}
+	protected void native_setScaleType(@p("GtkWidget *") long widget, int scale_type) {}
 }

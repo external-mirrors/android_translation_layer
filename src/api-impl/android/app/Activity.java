@@ -3,6 +3,7 @@ package android.app;
 import android.app.ActionBar;
 import android.atl.ATLLoadedApp;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -56,7 +57,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, La
 	boolean destroyed = false;
 	private boolean finishing = false;
 
-	public static Activity internalCreateActivity(String className, long native_window, Intent intent) throws ReflectiveOperationException {
+	public static Activity internalCreateActivity(String className, @p("GtkWindow *") long native_window, Intent intent) throws ReflectiveOperationException {
 		Activity activity = ATLLoadedApp.getPrimaryApplication().createActivity(className, intent);
 		activity.window.set_native_window(native_window);
 		return activity;
@@ -70,7 +71,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, La
 	 * @throws Exception
 	 */
 	@Export
-	private static Activity createMainActivity(String className, long native_window, String uriString) throws ReflectiveOperationException {
+	private static Activity createMainActivity(String className, @p("GtkWindow *") long native_window, String uriString) throws ReflectiveOperationException {
 		Uri uri = uriString != null ? Uri.parse(uriString) : null;
 		if (className == null) {
 			for (PackageParser.Activity activity : ATLLoadedApp.getPrimaryApplication().pkg.activities) {
@@ -586,7 +587,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, La
 
 	public void setTaskDescription(ActivityManager.TaskDescription description) {}
 
-	private native void nativeFinish(long native_window);
+	private native void nativeFinish(@p("GtkWindow *") long native_window);
 	public static native void nativeStartActivity(Activity activity);
 	public static native boolean nativeResumeActivity(Class<? extends Activity> activityClass, Intent intent);
 	public static native void nativeOpenURI(String uri);

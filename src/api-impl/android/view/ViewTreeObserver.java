@@ -17,6 +17,7 @@
 package android.view;
 
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.graphics.Rect;
 import android.graphics.Region;
 import android.os.Handler;
@@ -56,7 +57,7 @@ public final class ViewTreeObserver {
 	private long onGlobalLayout_signal_handle = 0;
 	private long onPreDraw_signal_handle = 0;
 
-	private long window;
+	private @p("GtkWindow *") long window;
 
 	/**
 	 * Interface definition for a callback to be invoked when the view hierarchy is

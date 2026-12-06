@@ -2,6 +2,7 @@ package android.widget;
 
 import android.annotation.UnsupportedAppUsage;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
@@ -104,7 +105,7 @@ public class TextView extends View {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 
 	public void setText(int resId) {
 		setText(getContext().getResources().getText(resId));
@@ -299,7 +300,7 @@ public class TextView extends View {
 
 	public void setCompoundDrawablePadding(int pad) {}
 
-	protected native void native_setCompoundDrawables(long widget, long left, long top, long right, long bottom);
+	protected native void native_setCompoundDrawables(@p("GtkWidget *") long widget, long left, long top, long right, long bottom);
 
 	// just to prevent garbage collection while native side uses it
 	private Drawable drawableLeft = null;

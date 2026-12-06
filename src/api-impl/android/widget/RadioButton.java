@@ -1,5 +1,6 @@
 package android.widget;
 
+import android.atl.annotation.p;
 import android.content.Context;
 import android.util.AttributeSet;
 
@@ -14,7 +15,7 @@ public class RadioButton extends CompoundButton {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 
 	@Override
 	public native void setOnCheckedChangeListener(OnCheckedChangeListener listener);

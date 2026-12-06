@@ -2,6 +2,7 @@ package android.app;
 
 import android.R;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.res.TypedArray;
@@ -20,15 +21,15 @@ import android.view.Window;
 import android.view.WindowManager.LayoutParams;
 
 public class Dialog implements Window.Callback, DialogInterface {
-	protected long nativePtr;
+	protected @p("GtkWindow *") long nativePtr;
 
-	protected native long nativeInit(long decor_view);
-	private native void nativeSetTitle(long ptr, String title);
-	private native void nativeSetContentView(long ptr, long widget);
-	private native void nativeShow(long ptr);
-	private native void nativeClose(long ptr);
-	private native boolean nativeIsShowing(long ptr);
-	private native void nativeSetCanceledOnTouchOutside(long ptr, boolean cancel);
+	protected native @p("GtkWindow *") long nativeInit(@p("GtkWidget *") long decor_view);
+	private native void nativeSetTitle(@p("GtkWindow *") long ptr, String title);
+	private native void nativeSetContentView(@p("GtkWindow *") long ptr, @p("GtkWidget *") long widget);
+	private native void nativeShow(@p("GtkWindow *") long ptr);
+	private native void nativeClose(@p("GtkWindow *") long ptr);
+	private native boolean nativeIsShowing(@p("GtkWindow *") long ptr);
+	private native void nativeSetCanceledOnTouchOutside(@p("GtkWindow *") long ptr, boolean cancel);
 
 	private Context context;
 	private Window window;

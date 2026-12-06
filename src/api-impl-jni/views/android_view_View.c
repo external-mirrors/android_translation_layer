@@ -455,17 +455,15 @@ void _setOnTouchListener(JNIEnv *env, jobject this, GtkWidget *widget)
 	gtk_widget_set_overflow(GTK_WIDGET(wrapper), GTK_OVERFLOW_HIDDEN);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_nativeSetOnTouchListener(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_nativeSetOnTouchListener(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	GtkWidget *widget = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
+	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 
-	_setOnTouchListener(env, this, widget);
+	_setOnTouchListener(env, this, wrapper);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_nativeSetOnClickListener(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_nativeSetOnClickListener(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
-
 	GtkEventController *old_controller = g_object_get_data(G_OBJECT(widget), "on_click_listener");
 	if (old_controller)
 		return;
@@ -512,10 +510,10 @@ JNIEXPORT jint JNICALL Java_android_view_View_getHeight(JNIEnv *env, jobject thi
 
 #define MATCH_PARENT              (-1)
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1setLayoutParams(JNIEnv *env, jobject this, jlong widget_ptr, jint width, jint height, jint gravity, jfloat weight,
+JNIEXPORT void JNICALL Java_android_view_View_native_1setLayoutParams(JNIEnv *env, jobject this, GtkWidget *widget, jint width, jint height, jint gravity, jfloat weight,
                                                                       jint leftMargin, jint topMargin, jint rightMargin, jint bottomMargin)
 {
-	GtkWidget *widget = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
+	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 
 	GtkAlign halign = GTK_ALIGN_FILL;
 	GtkAlign valign = GTK_ALIGN_FILL;
@@ -559,39 +557,38 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1setLayoutParams(JNIEnv *en
 		valign = GTK_ALIGN_FILL;
 	}
 
-	gtk_widget_set_hexpand(widget, hexpand);
-	gtk_widget_set_vexpand(widget, vexpand);
-	gtk_widget_set_halign(widget, halign);
-	gtk_widget_set_valign(widget, valign);
+	gtk_widget_set_hexpand(wrapper, hexpand);
+	gtk_widget_set_vexpand(wrapper, vexpand);
+	gtk_widget_set_halign(wrapper, halign);
+	gtk_widget_set_valign(wrapper, valign);
 
 	if (width > 0)
-		g_object_set(G_OBJECT(widget), "width-request", width, NULL);
+		g_object_set(G_OBJECT(wrapper), "width-request", width, NULL);
 	if (height > 0)
-		g_object_set(G_OBJECT(widget), "height-request", height, NULL);
+		g_object_set(G_OBJECT(wrapper), "height-request", height, NULL);
 
-	GtkWidget *parent = gtk_widget_get_parent(widget);
+	GtkWidget *parent = gtk_widget_get_parent(wrapper);
 	// if parent is Java widget, it will handle the margins by itself
 	if (parent && !ATL_IS_ANDROID_LAYOUT(gtk_widget_get_layout_manager(parent))) {
-		gtk_widget_set_margin_start(widget, leftMargin);
-		gtk_widget_set_margin_top(widget, topMargin);
-		gtk_widget_set_margin_end(widget, rightMargin);
-		gtk_widget_set_margin_bottom(widget, bottomMargin);
+		gtk_widget_set_margin_start(wrapper, leftMargin);
+		gtk_widget_set_margin_top(wrapper, topMargin);
+		gtk_widget_set_margin_end(wrapper, rightMargin);
+		gtk_widget_set_margin_bottom(wrapper, bottomMargin);
 	}
 
-	GtkLayoutManager *layout_manager = gtk_widget_get_layout_manager(WRAPPER_WIDGET(widget)->child);
+	GtkLayoutManager *layout_manager = gtk_widget_get_layout_manager(WRAPPER_WIDGET(wrapper)->child);
 	if (ATL_IS_ANDROID_LAYOUT(layout_manager))
 		android_layout_set_params(ATL_ANDROID_LAYOUT(layout_manager), width, height);
 
-	wrapper_widget_set_layout_params(WRAPPER_WIDGET(widget), width, height);
+	wrapper_widget_set_layout_params(WRAPPER_WIDGET(wrapper), width, height);
 
-	atl_ensure_widget_snapshotability(widget);
+	atl_ensure_widget_snapshotability(wrapper);
 }
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-JNIEXPORT void JNICALL Java_android_view_View_native_1setPadding(JNIEnv *env, jobject this, jlong widget_ptr, jint left, jint top, jint right, jint bottom)
+JNIEXPORT void JNICALL Java_android_view_View_native_1setPadding(JNIEnv *env, jobject this, GtkWidget *widget, jint left, jint top, jint right, jint bottom)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	if (ATL_IS_ANDROID_LAYOUT(gtk_widget_get_layout_manager(widget))) {
 		return;
 	}
@@ -610,9 +607,8 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1setPadding(JNIEnv *env, jo
 	g_object_set_data(G_OBJECT(widget), "padding_style_provider", css_provider);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1setVisibility(JNIEnv *env, jobject this, jlong widget_ptr, jint visibility, jfloat alpha, jboolean sensitive)
+JNIEXPORT void JNICALL Java_android_view_View_native_1setVisibility(JNIEnv *env, jobject this, GtkWidget *widget, jint visibility, jfloat alpha, jboolean sensitive)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 
 	atl_safe_gtk_widget_set_visible(wrapper, visibility != android_view_View_GONE);
@@ -621,7 +617,7 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1setVisibility(JNIEnv *env,
 		gtk_widget_set_sensitive(wrapper, sensitive && visibility != android_view_View_INVISIBLE && alpha != 0.0f);
 }
 
-JNIEXPORT jlong JNICALL Java_android_view_View_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
+JNIEXPORT GtkWidget * JNICALL Java_android_view_View_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
 {
 	WrapperWidget *wrapper = g_object_ref(WRAPPER_WIDGET(wrapper_widget_new()));
 	GtkWidget *widget = g_object_new(java_widget_get_type(), NULL);
@@ -651,19 +647,17 @@ JNIEXPORT jlong JNICALL Java_android_view_View_native_1constructor(JNIEnv *env, 
 		gtk_widget_add_controller(GTK_WIDGET(wrapper), controller);
 	}
 
-	return _INTPTR(widget);
+	return widget;
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_nativeInvalidate(JNIEnv *env, jclass class, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_nativeInvalidate(JNIEnv *env, jclass class, GtkWidget *widget)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
-
 	wrapper_widget_queue_draw(WRAPPER_WIDGET(gtk_widget_get_parent(widget)));
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1destructor(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1destructor(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	g_object_unref(gtk_widget_get_parent(_PTR(widget_ptr)));
+	g_object_unref(gtk_widget_get_parent(widget));
 }
 
 #define MEASURE_SPEC_UNSPECIFIED (0 << 30)
@@ -671,11 +665,11 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1destructor(JNIEnv *env, jo
 #define MEASURE_SPEC_AT_MOST     (2 << 30)
 #define MEASURE_SPEC_MASK        (0x3 << 30)
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1measure(JNIEnv *env, jobject this, jlong widget_ptr, jint width_spec, jint height_spec)
+JNIEXPORT void JNICALL Java_android_view_View_native_1measure(JNIEnv *env, jobject this, GtkWidget *widget, jint width_spec, jint height_spec)
 {
 	int width = -1;
 	int height = -1;
-	GtkWidget *widget = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
+	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 	int width_spec_size = width_spec & ~MEASURE_SPEC_MASK;
 	int height_spec_size = height_spec & ~MEASURE_SPEC_MASK;
 	int width_spec_mode = width_spec & MEASURE_SPEC_MASK;
@@ -691,19 +685,19 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1measure(JNIEnv *env, jobje
 		request_mode = GTK_SIZE_REQUEST_WIDTH_FOR_HEIGHT;
 	}
 	if (width == -1 && height == -1)
-		request_mode = gtk_widget_get_request_mode(widget);
+		request_mode = gtk_widget_get_request_mode(wrapper);
 	if (width == -1 && request_mode == GTK_SIZE_REQUEST_HEIGHT_FOR_WIDTH) {
-		gtk_widget_measure(widget, GTK_ORIENTATION_HORIZONTAL, height, NULL, &width, NULL, NULL);
+		gtk_widget_measure(wrapper, GTK_ORIENTATION_HORIZONTAL, height, NULL, &width, NULL, NULL);
 		if (width_spec_mode == MEASURE_SPEC_AT_MOST && width > width_spec_size)
 			width = width_spec_size;
 	}
 	if (height == -1) {
-		gtk_widget_measure(widget, GTK_ORIENTATION_VERTICAL, width, NULL, &height, NULL, NULL);
+		gtk_widget_measure(wrapper, GTK_ORIENTATION_VERTICAL, width, NULL, &height, NULL, NULL);
 		if (height_spec_mode == MEASURE_SPEC_AT_MOST && height > height_spec_size)
 			height = height_spec_size;
 	}
 	if (width == -1) {
-		gtk_widget_measure(widget, GTK_ORIENTATION_HORIZONTAL, height, NULL, &width, NULL, NULL);
+		gtk_widget_measure(wrapper, GTK_ORIENTATION_HORIZONTAL, height, NULL, &width, NULL, NULL);
 		if (width_spec_mode == MEASURE_SPEC_AT_MOST && width > width_spec_size)
 			width = width_spec_size;
 	}
@@ -711,9 +705,9 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1measure(JNIEnv *env, jobje
 	J__View__setMeasuredDimension(env, this, width, height);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1layout(JNIEnv *env, jobject this, jlong widget_ptr, jint l, jint t, jint r, jint b)
+JNIEXPORT void JNICALL Java_android_view_View_native_1layout(JNIEnv *env, jobject this, GtkWidget *widget, jint l, jint t, jint r, jint b)
 {
-	GtkWidget *widget = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
+	GtkWidget *wrapper_widget = gtk_widget_get_parent(widget);
 
 	GtkAllocation allocation = {
 		.x = l,
@@ -721,12 +715,12 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1layout(JNIEnv *env, jobjec
 	};
 	int width = r - l;
 	int height = b - t;
-	WrapperWidget *wrapper = WRAPPER_WIDGET(widget);
+	WrapperWidget *wrapper = WRAPPER_WIDGET(wrapper_widget);
 	if (wrapper->real_width != width || wrapper->real_height != height) {
 		wrapper->real_width = width;
 		wrapper->real_height = height;
 		if (!wrapper->needs_allocation)
-			gtk_widget_queue_allocate(widget);
+			gtk_widget_queue_allocate(wrapper_widget);
 	}
 	if (wrapper->needs_allocation) {
 		allocation.width = width;
@@ -738,22 +732,19 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1layout(JNIEnv *env, jobjec
 		allocation.y += _GET_FLOAT_FIELD(wrapper->jobj, "translationY");
 	}
 
-	gtk_widget_size_allocate(widget, &allocation, -1);
+	gtk_widget_size_allocate(wrapper_widget, &allocation, -1);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1requestLayout(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1requestLayout(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
-
 	atl_safe_gtk_widget_queue_resize(widget);
 }
 
 /* we kinda need per-widget css */
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-JNIEXPORT void JNICALL Java_android_view_View_native_1setBackgroundColor(JNIEnv *env, jobject this, jlong widget_ptr, jint color)
+JNIEXPORT void JNICALL Java_android_view_View_native_1setBackgroundColor(JNIEnv *env, jobject this, GtkWidget *widget, jint color)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(widget));
 	wrapper_widget_set_background(wrapper, NULL);
 
@@ -775,12 +766,11 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1setBackgroundColor(JNIEnv 
 		widget_set_needs_allocation(widget);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1setBackgroundDrawable(JNIEnv *env, jobject this, jlong widget_ptr, jlong paintable_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1setBackgroundDrawable(JNIEnv *env, jobject this, GtkWidget *widget, jlong paintable_ptr)
 {
 	if ((*env)->ExceptionCheck(env))
 		(*env)->ExceptionDescribe(env);
 
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	GdkPaintable *paintable = GDK_PAINTABLE(_PTR(paintable_ptr));
 	wrapper_widget_set_background(WRAPPER_WIDGET(gtk_widget_get_parent(widget)), paintable);
 	GtkStyleContext *style_context = gtk_widget_get_style_context(widget);
@@ -802,25 +792,25 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1setBackgroundDrawable(JNIE
 }
 #pragma GCC diagnostic pop
 
-JNIEXPORT jboolean JNICALL Java_android_view_View_native_1getGlobalVisibleRect(JNIEnv *env, jobject this, jlong widget_ptr, jobject rect)
+JNIEXPORT jboolean JNICALL Java_android_view_View_native_1getGlobalVisibleRect(JNIEnv *env, jobject this, GtkWidget *widget, jobject rect)
 {
-	GtkWidget *widget = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
+	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 	graphene_point_t point_in = {0, 0};
 	graphene_point_t point_out;
 	double off_x;
 	double off_y;
 	gboolean ret;
-	GtkWidget *window = GTK_WIDGET(gtk_widget_get_native(widget));
+	GtkWidget *window = GTK_WIDGET(gtk_widget_get_native(wrapper));
 	if (!window)
 		return false;
 	gtk_native_get_surface_transform(GTK_NATIVE(window), &off_x, &off_y);
-	ret = gtk_widget_compute_point(widget, window, &point_in, &point_out);
+	ret = gtk_widget_compute_point(wrapper, window, &point_in, &point_out);
 	if (!ret)
 		return false;
 	_SET_INT_FIELD(rect, "left", point_out.x + off_x);
 	_SET_INT_FIELD(rect, "top", point_out.y + off_y);
 	point_in = (graphene_point_t){Java_android_view_View_getWidth(env, this), Java_android_view_View_getHeight(env, this)};
-	ret = gtk_widget_compute_point(widget, window, &point_in, &point_out);
+	ret = gtk_widget_compute_point(wrapper, window, &point_in, &point_out);
 	if (!ret)
 		return false;
 	_SET_INT_FIELD(rect, "right", point_out.x + off_x);
@@ -851,9 +841,8 @@ static void on_long_click_update(GtkGesture *gesture, GdkEventSequence *sequence
 	}
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_nativeSetOnLongClickListener(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_nativeSetOnLongClickListener(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	GtkEventController *old_controller = g_object_get_data(G_OBJECT(widget), "on_long_click_listener");
 	if (old_controller)
 		return;
@@ -866,35 +855,34 @@ JNIEXPORT void JNICALL Java_android_view_View_nativeSetOnLongClickListener(JNIEn
 	g_object_set_data(G_OBJECT(widget), "on_long_click_listener", controller);
 }
 
-JNIEXPORT jboolean JNICALL Java_android_view_View_native_1getMatrix(JNIEnv *env, jobject this, jlong widget_ptr, jlong matrix_ptr)
+JNIEXPORT jboolean JNICALL Java_android_view_View_native_1getMatrix(JNIEnv *env, jobject this, GtkWidget *widget, jlong matrix_ptr)
 {
-	GtkWidget *widget = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
-	return gtk_widget_compute_transform(gtk_widget_get_parent(widget), widget, _PTR(matrix_ptr));
+	GtkWidget *wrapper = gtk_widget_get_parent(widget);
+	return gtk_widget_compute_transform(gtk_widget_get_parent(wrapper), wrapper, _PTR(matrix_ptr));
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1queueAllocate(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1queueAllocate(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	atl_safe_gtk_widget_queue_allocate(GTK_WIDGET(_PTR(widget_ptr)));
+	atl_safe_gtk_widget_queue_allocate(widget);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1drawBackground(JNIEnv *env, jobject this, jlong widget_ptr, jlong snapshot_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1drawBackground(JNIEnv *env, jobject this, GtkWidget *widget, jlong snapshot_ptr)
 {
-	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr))));
+	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(widget));
 	GdkSnapshot *snapshot = GDK_SNAPSHOT(_PTR(snapshot_ptr));
 	if (wrapper->background)
 		gtk_widget_snapshot_child(&wrapper->parent_instance, wrapper->background, snapshot);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1drawContent(JNIEnv *env, jobject this, jlong widget_ptr, jlong snapshot_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1drawContent(JNIEnv *env, jobject this, GtkWidget *widget, jlong snapshot_ptr)
 {
-	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr))));
+	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(widget));
 	GdkSnapshot *snapshot = GDK_SNAPSHOT(_PTR(snapshot_ptr));
 	gtk_widget_snapshot_child(&wrapper->parent_instance, wrapper->child, snapshot);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_nativeSetFullscreen(JNIEnv *env, jobject this, jlong widget_ptr, jboolean fullscreen)
+JNIEXPORT void JNICALL Java_android_view_View_nativeSetFullscreen(JNIEnv *env, jobject this, GtkWidget *widget, jboolean fullscreen)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	GtkWindow *window = GTK_WINDOW(gtk_widget_get_native(widget));
 	if (fullscreen) {
 		if (gtk_window_is_maximized(window)) {
@@ -923,30 +911,24 @@ JNIEXPORT void JNICALL Java_android_view_View_nativeSetFullscreen(JNIEnv *env, j
 	}
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1addClass(JNIEnv *env, jobject this, jlong widget_ptr, jstring class_name_jstr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1addClass(JNIEnv *env, jobject this, GtkWidget *widget, jstring class_name_jstr)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
-
 	const char *class_name = (*env)->GetStringUTFChars(env, class_name_jstr, NULL);
 	gtk_widget_add_css_class(widget, class_name);
 
 	(*env)->ReleaseStringUTFChars(env, class_name_jstr, class_name);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1removeClass(JNIEnv *env, jobject this, jlong widget_ptr, jstring class_name_jstr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1removeClass(JNIEnv *env, jobject this, GtkWidget *widget, jstring class_name_jstr)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
-
 	const char *class_name = (*env)->GetStringUTFChars(env, class_name_jstr, NULL);
 	gtk_widget_remove_css_class(widget, class_name);
 
 	(*env)->ReleaseStringUTFChars(env, class_name_jstr, class_name);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1addClasses(JNIEnv *env, jobject this, jlong widget_ptr, jobjectArray class_names_jarray)
+JNIEXPORT void JNICALL Java_android_view_View_native_1addClasses(JNIEnv *env, jobject this, GtkWidget *widget, jobjectArray class_names_jarray)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
-
 	int length = (*env)->GetArrayLength(env, class_names_jarray);
 
 	for (int i = 0; i < length; i++) {
@@ -959,10 +941,8 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1addClasses(JNIEnv *env, jo
 	}
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1removeClasses(JNIEnv *env, jobject this, jlong widget_ptr, jobjectArray class_names_jarray)
+JNIEXPORT void JNICALL Java_android_view_View_native_1removeClasses(JNIEnv *env, jobject this, GtkWidget *widget, jobjectArray class_names_jarray)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
-
 	int length = (*env)->GetArrayLength(env, class_names_jarray);
 
 	for (int i = 0; i < length; i++) {
@@ -975,9 +955,8 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1removeClasses(JNIEnv *env,
 	}
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_nativeRequestFocus(JNIEnv *env, jobject this, jlong widget_ptr, jint direction)
+JNIEXPORT void JNICALL Java_android_view_View_nativeRequestFocus(JNIEnv *env, jobject this, GtkWidget *widget, jint direction)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 	if (gtk_widget_get_focusable(widget))
 		gtk_widget_grab_focus(widget);
@@ -985,9 +964,9 @@ JNIEXPORT void JNICALL Java_android_view_View_nativeRequestFocus(JNIEnv *env, jo
 		gtk_widget_grab_focus(wrapper);
 }
 
-JNIEXPORT jboolean JNICALL Java_android_view_View_nativeHasFocus(JNIEnv *env, jclass class, jlong widget_ptr)
+JNIEXPORT jboolean JNICALL Java_android_view_View_nativeHasFocus(JNIEnv *env, jclass class, GtkWidget *widget)
 {
-	GtkWidget *wrapper = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
+	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 	GtkRoot *root = gtk_widget_get_root(wrapper);
 	if (!root)
 		return FALSE;
@@ -995,17 +974,15 @@ JNIEXPORT jboolean JNICALL Java_android_view_View_nativeHasFocus(JNIEnv *env, jc
 	return focus && (focus == wrapper || gtk_widget_is_ancestor(focus, wrapper));
 }
 
-JNIEXPORT jboolean JNICALL Java_android_view_View_nativeIsFocused(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT jboolean JNICALL Java_android_view_View_nativeIsFocused(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 	return gtk_widget_has_focus(widget) || gtk_widget_has_focus(wrapper);
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1keep_1screen_1on(JNIEnv *env, jobject this, jlong widget_ptr, jboolean enable)
+JNIEXPORT void JNICALL Java_android_view_View_native_1keep_1screen_1on(JNIEnv *env, jobject this, GtkWidget *widget, jboolean enable)
 {
 	GtkApplication *application = GTK_APPLICATION(g_application_get_default());
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	guint cookie = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(widget), "keep-screen-on-cookie"));
 	if (cookie && !enable) {
 		gtk_application_uninhibit(application, cookie);
@@ -1018,15 +995,13 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1keep_1screen_1on(JNIEnv *e
 	}
 }
 
-JNIEXPORT jboolean JNICALL Java_android_view_View_nativeIsAttachedToWindow(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT jboolean JNICALL Java_android_view_View_nativeIsAttachedToWindow(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	return currently_unmapping == widget || gtk_widget_get_root(widget);
 }
 
-JNIEXPORT jobject JNICALL Java_android_view_View_native_1get_1window(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT jobject JNICALL Java_android_view_View_native_1get_1window(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	return g_object_get_data(G_OBJECT(gtk_widget_get_root(widget)), "jobject");
 }
 
@@ -1049,9 +1024,9 @@ JNIEXPORT jboolean JNICALL Java_android_view_View_native_1gtkEventPropagation(JN
 	return true;
 }
 
-JNIEXPORT void JNICALL Java_android_view_View_native_1registerTouchEventPropagation(JNIEnv *env, jobject this, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_View_native_1registerTouchEventPropagation(JNIEnv *env, jobject this, GtkWidget *widget)
 {
-	GtkWidget *wrapper = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
+	GtkWidget *wrapper = gtk_widget_get_parent(widget);
 	WRAPPER_WIDGET(wrapper)->custom_dispatch_touch = TRUE;
 	_setOnTouchListener(env, this, wrapper);
 }

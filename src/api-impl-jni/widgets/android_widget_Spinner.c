@@ -60,7 +60,7 @@ static void bind_listitem_cb(GtkListItemFactory *factory, GtkListItem *list_item
 	gtk_list_item_set_child(list_item, child);
 }
 
-JNIEXPORT jlong JNICALL Java_android_widget_Spinner_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
+JNIEXPORT GtkWidget * JNICALL Java_android_widget_Spinner_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
 {
 	WrapperWidget *wrapper = g_object_ref(WRAPPER_WIDGET(wrapper_widget_new()));
 	wrapper_widget_set_jobject(wrapper, env, this);
@@ -73,12 +73,12 @@ JNIEXPORT jlong JNICALL Java_android_widget_Spinner_native_1constructor(JNIEnv *
 	model->jobject = _WEAK_REF(this);
 	wrapper_widget_set_child(WRAPPER_WIDGET(wrapper), dropdown);
 	gtk_widget_set_name(dropdown, "Spinner");
-	return _INTPTR(dropdown);
+	return dropdown;
 }
 
-JNIEXPORT void JNICALL Java_android_widget_Spinner_native_1setAdapter(JNIEnv *env, jobject this, jlong widget_ptr, jobject adapter)
+JNIEXPORT void JNICALL Java_android_widget_Spinner_native_1setAdapter(JNIEnv *env, jobject this, GtkWidget *widget, jobject adapter)
 {
-	GtkDropDown *dropdown = GTK_DROP_DOWN(_PTR(widget_ptr));
+	GtkDropDown *dropdown = GTK_DROP_DOWN(widget);
 	RangeListModel *model = RANGE_LIST_MODEL(gtk_drop_down_get_model(dropdown));
 
 	if (model->adapter)
@@ -106,16 +106,14 @@ JNIEXPORT void JNICALL Java_android_widget_Spinner_setOnItemSelectedListener(JNI
 	g_signal_connect(dropdown, "notify::selected", G_CALLBACK(on_selected_changed), _REF(listener));
 }
 
-JNIEXPORT void JNICALL Java_android_widget_Spinner_native_1setBackgroundDrawable(JNIEnv *env, jobject this, jlong widget_ptr, jlong paintable_ptr)
+JNIEXPORT void JNICALL Java_android_widget_Spinner_native_1setBackgroundDrawable(JNIEnv *env, jobject this, GtkWidget *widget, jlong paintable_ptr)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	// background must be set to the GtkToggleButton which is the first child of the GtkDropDown
-	Java_android_view_View_native_1setBackgroundDrawable(env, this, _INTPTR(gtk_widget_get_first_child(widget)), paintable_ptr);
+	Java_android_view_View_native_1setBackgroundDrawable(env, this, gtk_widget_get_first_child(widget), paintable_ptr);
 }
 
-JNIEXPORT void JNICALL Java_android_widget_Spinner_native_1setBackgroundColor(JNIEnv *env, jobject this, jlong widget_ptr, jint color)
+JNIEXPORT void JNICALL Java_android_widget_Spinner_native_1setBackgroundColor(JNIEnv *env, jobject this, GtkWidget *widget, jint color)
 {
-	GtkWidget *widget = GTK_WIDGET(_PTR(widget_ptr));
 	// background must be set to the GtkToggleButton which is the first child of the GtkDropDown
-	Java_android_view_View_native_1setBackgroundColor(env, this, _INTPTR(gtk_widget_get_first_child(widget)), color);
+	Java_android_view_View_native_1setBackgroundColor(env, this, gtk_widget_get_first_child(widget), color);
 }

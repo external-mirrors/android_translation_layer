@@ -8,7 +8,7 @@
 
 #include "generated_headers/android_widget_ProgressBar.h"
 
-JNIEXPORT jlong JNICALL Java_android_widget_ProgressBar_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
+JNIEXPORT GtkWidget * JNICALL Java_android_widget_ProgressBar_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
 {
 	GtkWidget *wrapper = g_object_ref(wrapper_widget_new());
 	GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
@@ -19,12 +19,11 @@ JNIEXPORT jlong JNICALL Java_android_widget_ProgressBar_native_1constructor(JNIE
 	gtk_box_append(GTK_BOX(box), spinner);
 	gtk_widget_set_name(box, "ProgressBar");
 	gtk_widget_set_visible(spinner, FALSE);
-	return _INTPTR(box);
+	return box;
 }
 
-JNIEXPORT void JNICALL Java_android_widget_ProgressBar_native_1setProgress(JNIEnv *env, jobject this, jlong widget_ptr, jfloat progress)
+JNIEXPORT void JNICALL Java_android_widget_ProgressBar_native_1setProgress(JNIEnv *env, jobject this, GtkWidget *box, jfloat progress)
 {
-	GtkWidget *box = GTK_WIDGET(_PTR(widget_ptr));
 	GtkProgressBar *progress_bar = GTK_PROGRESS_BAR(gtk_widget_get_first_child(box));
 	gtk_progress_bar_set_fraction(progress_bar, progress);
 }

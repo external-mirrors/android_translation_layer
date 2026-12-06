@@ -1,6 +1,7 @@
 package android.widget;
 
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
@@ -39,7 +40,7 @@ public class PopupWindow {
 
 	private View contentView;
 	private Drawable background;
-	private long popover; // native pointer to GtkPopover
+	private @p("GtkWidget *") long popover; // native pointer to GtkPopover
 	private boolean focusable;
 	private boolean touchModal;
 	private OnDismissListener onDismissListener;
@@ -204,19 +205,20 @@ public class PopupWindow {
 		}
 	}
 
-	protected native long native_constructor();
-	protected native void native_setContentView(long widget, long contentView);
-	protected native void native_showAsDropDown(long widget, long anchor, int xoff, int yoff, int gravity);
-	protected native boolean native_isShowing(long widget);
-	protected native void native_setTouchable(long widget, boolean touchable);
-	protected native void native_setTouchModal(long widget, boolean touchable);
-	protected native void native_setOutsideTouchable(long widget, boolean touchable);
-	protected native void native_dismiss(long widget);
-	protected native void native_update(long widget, long anchor, int xoff, int yoff, int width, int height);
-	public native void native_setWidth(long widget, int width);
-	public native void native_setHeight(long widget, int height);
-	public native int native_getWidth(long widget);
-	public native int native_getHeight(long widget);
-	public native boolean native_isTouchable(long widget);
-	protected native void native_destructor(long widget);
+	protected native @p("GtkWidget *") long native_constructor();
+	protected native void native_setContentView(@p("GtkWidget *") long widget, @p("GtkWidget *") long contentView);
+	protected native void native_showAsDropDown(@p("GtkWidget *") long widget, @p("GtkWidget *") long anchor, int xoff, int yoff, int gravity);
+	protected native boolean native_isShowing(@p("GtkWidget *") long widget);
+	protected native void native_setTouchable(@p("GtkWidget *") long widget, boolean touchable);
+	protected native void native_setTouchModal(@p("GtkWidget *") long widget, boolean touchable);
+	protected native void native_setOutsideTouchable(@p("GtkWidget *") long widget, boolean touchable);
+	protected native void native_dismiss(@p("GtkWidget *") long widget);
+	protected native void native_update(@p("GtkWidget *") long widget, @p("GtkWidget *") long anchor, int xoff, int yoff, int width, int height);
+	public native void native_setWidth(@p("GtkWidget *") long widget, int width);
+	public native void native_setHeight(@p("GtkWidget *") long widget, int height);
+	public native int native_getWidth(@p("GtkWidget *") long widget);
+	public native int native_getHeight(@p("GtkWidget *") long widget);
+	public native boolean native_isTouchable(@p("GtkWidget *") long widget);
+	protected native void native_destructor(@p("GtkWidget *") long widget);
+
 }

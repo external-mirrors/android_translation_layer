@@ -222,7 +222,7 @@ void activity_start(JNIEnv *env, jobject activity_object)
 	activity_update_current(env);
 }
 
-JNIEXPORT void JNICALL Java_android_app_Activity_nativeFinish(JNIEnv *env, jobject this, jlong window)
+JNIEXPORT void JNICALL Java_android_app_Activity_nativeFinish(JNIEnv *env, jobject this, GtkWindow *window)
 {
 	GList *l;
 	jobject removed_activity = NULL;
@@ -239,7 +239,7 @@ JNIEXPORT void JNICALL Java_android_app_Activity_nativeFinish(JNIEnv *env, jobje
 		_UNREF(removed_activity);
 	}
 	if (activity_backlog == NULL && window)
-		g_idle_add(delayed_close_window, _PTR(window));
+		g_idle_add(delayed_close_window, window);
 }
 
 JNIEXPORT void JNICALL Java_android_app_Activity_nativeStartActivity(JNIEnv *env, jclass class, jobject activity)

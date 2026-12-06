@@ -2,6 +2,7 @@ package android.widget;
 
 import android.R;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
@@ -9,9 +10,9 @@ import android.view.View;
 public class TimePicker extends FrameLayout {
 
 	// pointers
-	private long hour_spin_widget;
-	private long minute_spin_widget;
-	private long btn_widget;
+	private @p("GtkWidget *") long hour_spin_widget;
+	private @p("GtkWidget *") long minute_spin_widget;
+	private @p("GtkWidget *") long btn_widget;
 
 	private OnTimeChangedListener on_time_changed_listener = null;
 
@@ -86,13 +87,13 @@ public class TimePicker extends FrameLayout {
 		}
 	}
 
-	protected native void nativeSetOnTimeChangedListener(long widget);
+	protected native void nativeSetOnTimeChangedListener(@p("GtkWidget *") long widget);
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 
-	private native void nativeSetSpinBtnValue(long widget, int value);
-	private native int nativeGetSpinBtnValue(long widget);
+	private native void nativeSetSpinBtnValue(@p("GtkWidget *") long widget, int value);
+	private native int nativeGetSpinBtnValue(@p("GtkWidget *") long widget);
 
 	public static interface OnTimeChangedListener {
 		void onTimeChanged(TimePicker view, int hourOfDay, int minute);

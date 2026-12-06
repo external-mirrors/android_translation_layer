@@ -1,5 +1,6 @@
 package android.widget;
 
+import android.atl.annotation.p;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.text.Editable;
@@ -21,11 +22,11 @@ public class EditText extends TextView {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
-	protected native String native_getText(long widget);
-	protected native void native_setText(long widget, String text);
-	protected native void native_setHint(long widget, CharSequence s);
-	protected native CharSequence native_getHint(long widget); // gtk_entry_set_placeholder_text
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
+	protected native String native_getText(@p("GtkWidget *") long widget);
+	protected native void native_setText(@p("GtkWidget *") long widget, String text);
+	protected native void native_setHint(@p("GtkWidget *") long widget, CharSequence s);
+	protected native CharSequence native_getHint(@p("GtkWidget *") long widget); // gtk_entry_set_placeholder_text
 
 	@Override
 	public boolean onTouchEvent(MotionEvent event) {

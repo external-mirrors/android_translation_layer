@@ -1,6 +1,7 @@
 package android.webkit;
 
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.AssetManager;
 import android.util.AttributeSet;
@@ -146,7 +147,7 @@ public class WebView extends ViewGroup {
 	public void removeJavascriptInterface(String name) {}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
-	private native void native_loadDataWithBaseURL(long widget, String baseUrl, String data, String mimeType, String encoding);
-	private native void native_loadUrl(long widget, String url);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
+	private native void native_loadDataWithBaseURL(@p("GtkWidget *") long widget, String baseUrl, String data, String mimeType, String encoding);
+	private native void native_loadUrl(@p("GtkWidget *") long widget, String url);
 }

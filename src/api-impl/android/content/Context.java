@@ -16,6 +16,7 @@ import android.app.UiModeManager;
 import android.app.job.JobScheduler;
 import android.atl.ATLLoadedApp;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.bluetooth.BluetoothManager;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
@@ -148,7 +149,7 @@ public abstract class Context {
 	protected static native void nativeStartExternalService(Intent service);
 
 	@Export
-	static Application createApplication(long native_window) throws Exception {
+	static Application createApplication(@p("GtkWindow *") long native_window) throws Exception {
 		Application application = ATLLoadedApp.getPrimaryApplication().getApplication();
 		application.native_window = native_window;
 		this_application = application;

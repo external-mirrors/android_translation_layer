@@ -1,6 +1,7 @@
 package android.view;
 
 import android.R;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
@@ -33,7 +34,7 @@ public class Window {
 
 	public static interface OnFrameMetricsAvailableListener {}
 
-	public long native_window;
+	public @p("GtkWindow *") long native_window;
 	private ViewGroup decorView;
 
 	private Window.Callback callback;
@@ -48,7 +49,7 @@ public class Window {
 		decorView.setId(android.R.id.content);
 	}
 
-	public void set_native_window(long native_window) {
+	public void set_native_window(@p("GtkWindow *") long native_window) {
 		this.native_window = native_window;
 		set_jobject(native_window, this);
 	}
@@ -202,10 +203,10 @@ public class Window {
 
 	public void setDimAmount(float dimAmount) {}
 
-	private native void set_title(long native_window, String title);
-	public native void take_input_queue(long native_window, InputQueue.Callback callback, InputQueue queue);
-	public native void set_layout(long native_window, int width, int height);
-	private static native void set_jobject(long ptr, Window obj);
-	private native void remove_gtk_background(long native_window);
+	private native void set_title(@p("GtkWindow *") long native_window, String title);
+	public native void take_input_queue(@p("GtkWindow *") long native_window, InputQueue.Callback callback, InputQueue queue);
+	public native void set_layout(@p("GtkWindow *") long native_window, int width, int height);
+	private static native void set_jobject(@p("GtkWindow *") long ptr, Window obj);
+	private native void remove_gtk_background(@p("GtkWindow *") long native_window);
 	private native void set_screen_brightness(float brightness);
 }

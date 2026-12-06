@@ -1,5 +1,6 @@
 package android.widget;
 
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
@@ -223,7 +224,7 @@ public class ImageView extends View {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
-	protected native void native_setDrawable(long widget, long paintable);
-	protected native void native_setScaleType(long widget, int scale_type);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
+	protected native void native_setDrawable(@p("GtkWidget *") long widget, long paintable);
+	protected native void native_setScaleType(@p("GtkWidget *") long widget, int scale_type);
 }

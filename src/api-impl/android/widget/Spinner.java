@@ -1,6 +1,7 @@
 package android.widget;
 
 import android.R;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.database.DataSetObserver;
@@ -32,12 +33,12 @@ public class Spinner extends AbsSpinner {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
-	protected native void native_setAdapter(long widget, SpinnerAdapter adapter);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
+	protected native void native_setAdapter(@p("GtkWidget *") long widget, SpinnerAdapter adapter);
 	@Override
-	protected native void native_setBackgroundDrawable(long widget, long paintable);
+	protected native void native_setBackgroundDrawable(@p("GtkWidget *") long widget, long paintable);
 	@Override
-	protected native void native_setBackgroundColor(long widget, int color);
+	protected native void native_setBackgroundColor(@p("GtkWidget *") long widget, int color);
 
 	@Override
 	public boolean onTouchEvent(MotionEvent event) {

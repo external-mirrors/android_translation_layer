@@ -48,20 +48,19 @@ static void popupmenu_activated(GSimpleAction *action, GVariant *parameter, gpoi
 
 static const GActionEntry action_entry = {"clicked", popupmenu_activated, "i", NULL, NULL};
 
-JNIEXPORT jlong JNICALL Java_android_widget_PopupMenu_native_1buildPopover(JNIEnv *env, jobject this, jlong menu_ptr)
+JNIEXPORT GtkWidget * JNICALL Java_android_widget_PopupMenu_native_1buildPopover(JNIEnv *env, jobject this, jlong menu_ptr)
 {
 	GtkWidget *popover = gtk_popover_menu_new_from_model(G_MENU_MODEL(_PTR(menu_ptr)));
 	GSimpleActionGroup *group = g_simple_action_group_new();
 	g_action_map_add_action_entries(G_ACTION_MAP(group), &action_entry, 1, _REF(this));
 	gtk_widget_insert_action_group(popover, "popupmenu", G_ACTION_GROUP(group));
-	return _INTPTR(popover);
+	return popover;
 }
 
-JNIEXPORT void JNICALL Java_android_widget_PopupMenu_native_1show(JNIEnv *env, jobject this, jlong popover_ptr, jlong anchor_ptr)
+JNIEXPORT void JNICALL Java_android_widget_PopupMenu_native_1show(JNIEnv *env, jobject this, GtkWidget *popover, GtkWidget *anchor)
 {
-	GtkWidget *anchor = gtk_widget_get_parent(GTK_WIDGET(_PTR(anchor_ptr)));
-	GtkPopover *popover = GTK_POPOVER(_PTR(popover_ptr));
-	gtk_widget_insert_before(GTK_WIDGET(popover), GTK_WIDGET(anchor), NULL);
-	gtk_popover_present(popover);
-	gtk_popover_popup(popover);
+	GtkWidget *anchor_wrapper = gtk_widget_get_parent(anchor);
+	gtk_widget_insert_before(popover, GTK_WIDGET(anchor_wrapper), NULL);
+	gtk_popover_present(GTK_POPOVER(popover));
+	gtk_popover_popup(GTK_POPOVER(popover));
 }

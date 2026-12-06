@@ -1,5 +1,6 @@
 package android.widget;
 
+import android.atl.annotation.p;
 import android.content.Context;
 import android.util.AttributeSet;
 
@@ -16,7 +17,7 @@ public class CheckBox extends CompoundButton {
 	public void setLines(int lines) {}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 
 	@Override
 	public native void setOnCheckedChangeListener(OnCheckedChangeListener listener);
@@ -41,5 +42,5 @@ public class CheckBox extends CompoundButton {
 	public void setTextSize(float size) {}
 
 	@Override
-	public native void native_setText(long widget, String text);
+	public native void native_setText(@p("GtkWidget *") long widget, String text);
 }

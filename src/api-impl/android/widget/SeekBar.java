@@ -1,6 +1,7 @@
 package android.widget;
 
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.util.AttributeSet;
 
@@ -15,11 +16,11 @@ public class SeekBar extends AbsSeekBar {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 	@Override
-	protected native void native_setProgress(long widget, float fraction);
-	protected native int native_getProgress(long widget);
-	protected native void native_setMax(long widget, int max);
+	protected native void native_setProgress(@p("GtkWidget *") long widget, float fraction);
+	protected native int native_getProgress(@p("GtkWidget *") long widget);
+	protected native void native_setMax(@p("GtkWidget *") long widget, int max);
 	@Override
 	public void native_setIndeterminate(boolean indeterminate) {}
 

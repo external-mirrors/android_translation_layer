@@ -15,7 +15,7 @@ static GtkLabel *box_get_label(JNIEnv *env, GtkWidget *box)
 	return GTK_LABEL(label);
 }
 
-JNIEXPORT jlong JNICALL Java_android_widget_TextView_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
+JNIEXPORT GtkWidget * JNICALL Java_android_widget_TextView_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
 {
 	const char *text = attribute_set_get_string(env, attrs, "text", NULL);
 
@@ -37,7 +37,7 @@ JNIEXPORT jlong JNICALL Java_android_widget_TextView_native_1constructor(JNIEnv 
 	gtk_label_set_attributes(GTK_LABEL(label), pango_attrs);
 	pango_attr_list_unref(pango_attrs);
 
-	return _INTPTR(box);
+	return box;
 }
 
 JNIEXPORT void JNICALL Java_android_widget_TextView_native_1setText(JNIEnv *env, jobject this, jobject charseq)
@@ -97,9 +97,8 @@ JNIEXPORT void JNICALL Java_android_widget_TextView_native_1set_1markup(JNIEnv *
 	gtk_label_set_use_markup(label, value);
 }
 
-JNIEXPORT void JNICALL Java_android_widget_TextView_native_1setCompoundDrawables(JNIEnv *env, jobject this, jlong widget_ptr, jlong left, jlong top, jlong right, jlong bottom)
+JNIEXPORT void JNICALL Java_android_widget_TextView_native_1setCompoundDrawables(JNIEnv *env, jobject this, GtkWidget *box, jlong left, jlong top, jlong right, jlong bottom)
 {
-	GtkWidget *box = GTK_WIDGET(_PTR(widget_ptr));
 	gtk_orientable_set_orientation(GTK_ORIENTABLE(box), (left || right) ? GTK_ORIENTATION_HORIZONTAL : GTK_ORIENTATION_VERTICAL);
 
 	GdkPaintable *paintable = _PTR(left ?: top); // paintable before text

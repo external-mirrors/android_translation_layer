@@ -1,5 +1,6 @@
 package android.view;
 
+import android.atl.annotation.p;
 import android.graphics.Rect;
 import android.util.Slog;
 
@@ -120,7 +121,7 @@ public class WindowManagerImpl implements WindowManager, ViewManager {
 		removeView(view);
 	}
 
-	private static native void native_addView(long widget, int type, int x, int y, int width, int height);
-	private static native void native_updateViewLayout(long widget, int x, int y, int width, int height);
-	private static native void native_removeView(long widget);
+	private static native void native_addView(@p("GtkWidget *") long widget, int type, int x, int y, int width, int height);
+	private static native void native_updateViewLayout(@p("GtkWidget *") long widget, int x, int y, int width, int height);
+	private static native void native_removeView(@p("GtkWidget *") long widget);
 }

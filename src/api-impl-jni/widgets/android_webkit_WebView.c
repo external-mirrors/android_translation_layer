@@ -55,7 +55,7 @@ static gboolean decide_policy(WebKitWebView *web_view, WebKitPolicyDecision *dec
 	return FALSE;
 }
 
-JNIEXPORT jlong JNICALL Java_android_webkit_WebView_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
+JNIEXPORT GtkWidget * JNICALL Java_android_webkit_WebView_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
 {
 	/*
 	 * many apps use webview just for fingerprinting or displaying ads, which seems like
@@ -73,24 +73,24 @@ JNIEXPORT jlong JNICALL Java_android_webkit_WebView_native_1constructor(JNIEnv *
 	webkit_web_context_register_uri_scheme(webkit_web_view_get_context(WEBKIT_WEB_VIEW(webview)), "android-asset", asset_uri_scheme_request_cb, NULL, NULL);
 	g_signal_connect(G_OBJECT(webview), "load-changed", G_CALLBACK(web_view_load_changed), NULL);
 	g_signal_connect(webview, "decide-policy", G_CALLBACK(decide_policy), wrapper);
-	return _INTPTR(webview);
+	return webview;
 }
 
-JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadUrl(JNIEnv *env, jobject this, jlong widget_ptr, jstring url)
+JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadUrl(JNIEnv *env, jobject this, GtkWidget *widget, jstring url)
 {
 	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
 		return;
 
-	WebKitWebView *webview = _PTR(widget_ptr);
+	WebKitWebView *webview = WEBKIT_WEB_VIEW(widget);
 	webkit_web_view_load_uri(webview, _CSTRING(url));
 }
 
-JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadDataWithBaseURL(JNIEnv *env, jobject this, jlong widget_ptr, jstring base_url, jstring data_jstr, jstring mime_type, jstring encoding)
+JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadDataWithBaseURL(JNIEnv *env, jobject this, GtkWidget *widget, jstring base_url, jstring data_jstr, jstring mime_type, jstring encoding)
 {
 	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
 		return;
 
-	WebKitWebView *webview = _PTR(widget_ptr);
+	WebKitWebView *webview = WEBKIT_WEB_VIEW(widget);
 	jsize data_len = (*env)->GetStringUTFLength(env, data_jstr);
 	jsize data_jlen = (*env)->GetStringLength(env, data_jstr);
 	char *data = malloc(data_len + 1); // + 1 for NUL

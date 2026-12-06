@@ -1,6 +1,7 @@
 package android.widget;
 
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
@@ -38,9 +39,9 @@ public abstract class CompoundButton extends Button implements Checkable {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 	@Override
-	public native void native_setText(long widget, String text);
+	public native void native_setText(@p("GtkWidget *") long widget, String text);
 
 	public static interface OnCheckedChangeListener {
 		@Export

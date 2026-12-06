@@ -2,6 +2,7 @@ package android.view;
 
 import android.atl.GskCanvas;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Rect;
@@ -51,10 +52,10 @@ public class SurfaceView extends View {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 
 	protected native long native_createSnapshot();
-	protected native void native_postSnapshot(long surfaceView, long snapshot);
+	protected native void native_postSnapshot(@p("GtkWidget *") long surfaceView, long snapshot);
 
 	public SurfaceHolder getHolder() {
 		return mSurfaceHolder;

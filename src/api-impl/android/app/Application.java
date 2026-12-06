@@ -3,6 +3,7 @@ package android.app;
 import android.R;
 import android.atl.ATLLoadedApp;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.pm.PackageParser;
@@ -10,7 +11,7 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 
 public class Application extends ContextWrapper {
-	public long native_window;
+	public @p("GtkWindow *") long native_window;
 
 	@Export
 	private String get_app_icon_path() {

@@ -1,5 +1,6 @@
 package android.widget;
 
+import android.atl.annotation.p;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
@@ -16,11 +17,11 @@ public class ScrollView extends FrameLayout {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
 	@Override
-	protected native void native_addView(long widget, long child, int index, ViewGroup.LayoutParams params);
+	protected native void native_addView(@p("GtkWidget *") long widget, @p("GtkWidget *") long child, int index, ViewGroup.LayoutParams params);
 	@Override
-	protected native void native_removeView(long widget, long child);
+	protected native void native_removeView(@p("GtkWidget *") long widget, @p("GtkWidget *") long child);
 
 	@Override
 	public boolean onInterceptTouchEvent(MotionEvent event) {

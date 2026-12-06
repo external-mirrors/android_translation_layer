@@ -1,6 +1,7 @@
 package android.widget;
 
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.util.AttributeSet;
 
@@ -68,12 +69,12 @@ public class DatePicker extends FrameLayout {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
-	protected native void nativeSetOnDateChangedListener(long widget);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
+	protected native void nativeSetOnDateChangedListener(@p("GtkWidget *") long widget);
 
-	protected native int nativeGetYear(long widget);
-	protected native int nativeGetMonth(long widget);
-	protected native int nativeGetDay(long widget);
+	protected native int nativeGetYear(@p("GtkWidget *") long widget);
+	protected native int nativeGetMonth(@p("GtkWidget *") long widget);
+	protected native int nativeGetDay(@p("GtkWidget *") long widget);
 
-	protected native void nativeUpdateDate(long widget, int year, int month, int dayOfMonth);
+	protected native void nativeUpdateDate(@p("GtkWidget *") long widget, int year, int month, int dayOfMonth);
 }

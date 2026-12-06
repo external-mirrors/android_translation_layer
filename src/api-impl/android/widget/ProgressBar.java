@@ -1,5 +1,6 @@
 package android.widget;
 
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
@@ -49,8 +50,8 @@ public class ProgressBar extends View {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
-	protected native void native_setProgress(long widget, float fraction);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
+	protected native void native_setProgress(@p("GtkWidget *") long widget, float fraction);
 
 	public boolean isIndeterminate() {
 		return indeterminate;

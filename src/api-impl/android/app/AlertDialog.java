@@ -1,6 +1,7 @@
 package android.app;
 
 import android.atl.ATLLoadedApp;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.view.View;
@@ -11,10 +12,10 @@ public class AlertDialog extends Dialog implements DialogInterface {
 	private Button[] buttons;
 	private View view;
 
-	private native void nativeConstruct(long ptr, long button_positive, long button_negative, long button_neutral);
-	private native void nativeSetMessage(long ptr, String message);
-	private native void nativeSetItems(long ptr, String[] items, DialogInterface.OnClickListener listener);
-	private native void nativeSetView(long ptr, long widget);
+	private native void nativeConstruct(@p("GtkWindow *") long ptr, @p("GtkWidget *") long button_positive, @p("GtkWidget *") long button_negative, @p("GtkWidget *") long button_neutral);
+	private native void nativeSetMessage(@p("GtkWindow *") long ptr, String message);
+	private native void nativeSetItems(@p("GtkWindow *") long ptr, String[] items, DialogInterface.OnClickListener listener);
+	private native void nativeSetView(@p("GtkWindow *") long ptr, @p("GtkWidget *") long widget);
 
 	public AlertDialog(Context context) {
 		this(context, 0);

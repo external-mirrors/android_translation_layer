@@ -10,9 +10,8 @@
 
 extern GtkWindow *window;
 
-JNIEXPORT void JNICALL Java_android_view_WindowManagerImpl_native_1addView(JNIEnv *env, jclass clazz, jlong widget_ptr, jint type, jint x, jint y, jint width, jint height)
+JNIEXPORT void JNICALL Java_android_view_WindowManagerImpl_native_1addView(JNIEnv *env, jclass clazz, GtkWidget *widget, jint type, jint x, jint y, jint width, jint height)
 {
-	GtkWidget *widget = _PTR(widget_ptr);
 	if (type < FIRST_SUB_WINDOW || type > LAST_SUB_WINDOW) {
 		// TODO: handle toplevel windows properly
 		printf("WARNING: non subwindow types not implemented properly in WindowManagerImpl\n");
@@ -30,16 +29,16 @@ JNIEXPORT void JNICALL Java_android_view_WindowManagerImpl_native_1addView(JNIEn
 	gtk_widget_queue_allocate(decor_view);
 }
 
-JNIEXPORT void JNICALL Java_android_view_WindowManagerImpl_native_1updateViewLayout(JNIEnv *env, jclass clazz, jlong widget_ptr, jint x, jint y, jint width, jint height)
+JNIEXPORT void JNICALL Java_android_view_WindowManagerImpl_native_1updateViewLayout(JNIEnv *env, jclass clazz, GtkWidget *widget, jint x, jint y, jint width, jint height)
 {
-	GtkPopover *popover = GTK_POPOVER(gtk_widget_get_parent(gtk_widget_get_parent(gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr))))));
+	GtkPopover *popover = GTK_POPOVER(gtk_widget_get_parent(gtk_widget_get_parent(gtk_widget_get_parent(widget))));
 	printf("updateViewLayout::: x=%d, y=%d, width=%d, height=%d\n", x, y, width, height);
 	gtk_popover_set_pointing_to(popover, &(GdkRectangle){.x = x, .y = y});
 }
 
-JNIEXPORT void JNICALL Java_android_view_WindowManagerImpl_native_1removeView(JNIEnv *env, jclass clazz, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_view_WindowManagerImpl_native_1removeView(JNIEnv *env, jclass clazz, GtkWidget *widget)
 {
-	GtkPopover *popover = GTK_POPOVER(gtk_widget_get_parent(gtk_widget_get_parent(gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr))))));
+	GtkPopover *popover = GTK_POPOVER(gtk_widget_get_parent(gtk_widget_get_parent(gtk_widget_get_parent(widget))));
 	gtk_popover_popdown(popover);
 	gtk_widget_unparent(GTK_WIDGET(popover));
 	gtk_popover_set_child(popover, NULL);

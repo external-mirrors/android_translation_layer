@@ -7,6 +7,7 @@ import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.atl.GskCanvas;
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.res.ColorStateList;
@@ -949,7 +950,7 @@ public class View implements Drawable.Callback {
 
 	ViewTreeObserver floating_observer = null;
 
-	public long widget; // pointer
+	public @p("GtkWidget *") long widget;
 
 	private int oldWidthMeasureSpec = -1;
 	private int oldHeightMeasureSpec = -1;
@@ -1347,7 +1348,7 @@ public class View implements Drawable.Callback {
 		nativeSetOnTouchListener(widget);
 		on_touch_listener = l;
 	}
-	protected native void nativeSetOnTouchListener(long widget);
+	protected native void nativeSetOnTouchListener(@p("GtkWidget *") long widget);
 	private OnClickListener on_click_listener = null;
 	public void setOnClickListener(OnClickListener l) {
 		if (!isClickable())
@@ -1355,7 +1356,7 @@ public class View implements Drawable.Callback {
 		nativeSetOnClickListener(widget);
 		on_click_listener = l;
 	}
-	protected native void nativeSetOnClickListener(long widget);
+	protected native void nativeSetOnClickListener(@p("GtkWidget *") long widget);
 
 	private OnScrollChangeListener on_scroll_change_listener = null;
 	public void setOnScrollChangeListener(OnScrollChangeListener l) {}
@@ -1368,33 +1369,33 @@ public class View implements Drawable.Callback {
 		return bottom - top;
 	}
 
-	protected native long native_constructor(Context context, AttributeSet attrs); // will create a custom GtkWidget with a custom drawing function
-	public native void native_setLayoutParams(long widget, int width, int height, int gravity, float weight, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
-	protected native void native_destructor(long widget);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs); // will create a custom GtkWidget with a custom drawing function
+	public native void native_setLayoutParams(@p("GtkWidget *") long widget, int width, int height, int gravity, float weight, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
+	protected native void native_destructor(@p("GtkWidget *") long widget);
 	/**
 	 * We decide between simple widgets which handles MEASURE_SPEC_AT_MOST the same way as
 	 * MEASURE_SPEC_EXACTLY, and complex widgets which handles MEASURE_SPEC_AT_MOST by measuring the content
 	 */
-	protected native void native_measure(long widget, int widthMeasureSpec, int heightMeasureSpec);
-	protected native void native_layout(long widget, int l, int t, int r, int b);
-	protected native void native_requestLayout(long widget);
-	protected native void native_setBackgroundDrawable(long widget, long paintable);
-	protected native void native_queueAllocate(long widget);
+	protected native void native_measure(@p("GtkWidget *") long widget, int widthMeasureSpec, int heightMeasureSpec);
+	protected native void native_layout(@p("GtkWidget *") long widget, int l, int t, int r, int b);
+	protected native void native_requestLayout(@p("GtkWidget *") long widget);
+	protected native void native_setBackgroundDrawable(@p("GtkWidget *") long widget, long paintable);
+	protected native void native_queueAllocate(@p("GtkWidget *") long widget);
 
-	protected native void native_addClass(long widget, String className);
-	protected native void native_removeClass(long widget, String className);
+	protected native void native_addClass(@p("GtkWidget *") long widget, String className);
+	protected native void native_removeClass(@p("GtkWidget *") long widget, String className);
 
-	protected native void native_addClasses(long widget, String[] classNames);
-	protected native void native_removeClasses(long widget, String[] classNames);
+	protected native void native_addClasses(@p("GtkWidget *") long widget, String[] classNames);
+	protected native void native_removeClasses(@p("GtkWidget *") long widget, String[] classNames);
 
-	protected native void native_drawBackground(long widget, long snapshot);
-	protected native void native_drawContent(long widget, long snapshot);
-	protected void native_drawChildren(long widget, long snapshot) {} // override in ViewGroup
+	protected native void native_drawBackground(@p("GtkWidget *") long widget, long snapshot);
+	protected native void native_drawContent(@p("GtkWidget *") long widget, long snapshot);
+	protected void native_drawChildren(@p("GtkWidget *") long widget, long snapshot) {} // override in ViewGroup
 
 	/* should be called from onTouchEvent() of GtkWidget implementations */
 	protected native boolean native_gtkEventPropagation();
 	/* used by the DecorView to register a GtkEventController and wire it to dispatchTouchEvent() */
-	protected native void native_registerTouchEventPropagation(long widget);
+	protected native void native_registerTouchEventPropagation(@p("GtkWidget *") long widget);
 
 	// --- stubs
 
@@ -1428,9 +1429,9 @@ public class View implements Drawable.Callback {
 		// TODO: if (isInTouchMode()) leave touch mode
 		return requestFocus(View.FOCUS_DOWN);
 	}
-	private native void nativeRequestFocus(long widget, int direction);
+	private native void nativeRequestFocus(@p("GtkWidget *") long widget, int direction);
 
-	private native void nativeSetFullscreen(long widget, boolean fullscreen);
+	private native void nativeSetFullscreen(@p("GtkWidget *") long widget, boolean fullscreen);
 
 	public void setSystemUiVisibility(int visibility) {
 		/* LAYOUT_FULLSCREEN mode would make the app window continue behind semi-transparent status bar.
@@ -1538,7 +1539,7 @@ public class View implements Drawable.Callback {
 		return (privateFlags & PFLAG_HOVERED) != 0;
 	}
 
-	public native Window native_get_window(long widget);
+	public native Window native_get_window(@p("GtkWidget *") long widget);
 	public ViewTreeObserver getViewTreeObserver() {
 		Window window = native_get_window(widget);
 		if (window != null) {
@@ -1577,7 +1578,7 @@ public class View implements Drawable.Callback {
 		propagateInvalidation();
 		nativeInvalidate(widget);
 	}
-	private static native void nativeInvalidate(long widget);
+	private static native void nativeInvalidate(@p("GtkWidget *") long widget);
 
 	// called from native code for GTK widgets or from invalidate() for Java widgets
 	@Export
@@ -1586,13 +1587,13 @@ public class View implements Drawable.Callback {
 			child.parent.onDescendantInvalidated(child, this);
 	}
 
-	protected native void native_setBackgroundColor(long widget, int color);
+	protected native void native_setBackgroundColor(@p("GtkWidget *") long widget, int color);
 	public void setBackgroundColor(int color) {
 		background = new ColorDrawable(color);
 		native_setBackgroundColor(widget, color);
 	}
 
-	native void native_setVisibility(long widget, int visibility, float alpha, boolean sensitive);
+	native void native_setVisibility(@p("GtkWidget *") long widget, int visibility, float alpha, boolean sensitive);
 
 	protected void onVisibilityChanged(View changedView, int visibility) {
 	}
@@ -1619,7 +1620,7 @@ public class View implements Drawable.Callback {
 		paddingBottom = bottom;
 		native_setPadding(widget, left, top, right, bottom);
 	}
-	public native void native_setPadding(long widget, int left, int top, int right, int bottom);
+	public native void native_setPadding(@p("GtkWidget *") long widget, int left, int top, int right, int bottom);
 
 	public void setBackgroundResource(int resid) {
 		setBackground(resid == 0 ? null : getContext().getDrawable(resid));
@@ -1782,7 +1783,7 @@ public class View implements Drawable.Callback {
 		nativeSetOnLongClickListener(widget);
 		on_long_click_listener = listener;
 	}
-	protected native void nativeSetOnLongClickListener(long widget);
+	protected native void nativeSetOnLongClickListener(@p("GtkWidget *") long widget);
 
 	public void setLongClickable(boolean longClickable) {
 		this.longclickable = longClickable;
@@ -2094,14 +2095,14 @@ public class View implements Drawable.Callback {
 	public void bringToFront() {}
 
 	public boolean isEnabled() { return atl_enabled; }
-	private static native boolean nativeHasFocus(long widget);
+	private static native boolean nativeHasFocus(@p("GtkWidget *") long widget);
 	public boolean hasFocus() {
 		return nativeHasFocus(widget);
 	}
 	public boolean isLayoutRequested() { return layoutRequested; }
 	public int getBaseline() { return -1; }
 	public boolean hasFocusable() { return false; }
-	private static native boolean nativeIsFocused(long widget);
+	private static native boolean nativeIsFocused(@p("GtkWidget *") long widget);
 	public boolean isFocused() {
 		return nativeIsFocused(widget);
 	}
@@ -2158,7 +2159,7 @@ public class View implements Drawable.Callback {
 
 	protected boolean awakenScrollBars() { return false; }
 
-	protected native boolean native_getMatrix(long widget, long matrix);
+	protected native boolean native_getMatrix(@p("GtkWidget *") long widget, long matrix);
 	public Matrix getMatrix() {
 		return Matrix.IDENTITY_MATRIX;
 	}
@@ -2309,7 +2310,7 @@ public class View implements Drawable.Callback {
 
 	public void setPaddingRelative(int start, int top, int end, int bottom) {}
 
-	private native boolean nativeIsAttachedToWindow(long widget);
+	private native boolean nativeIsAttachedToWindow(@p("GtkWidget *") long widget);
 	public boolean isAttachedToWindow() {
 		return nativeIsAttachedToWindow(widget);
 	}
@@ -2398,7 +2399,7 @@ public class View implements Drawable.Callback {
 	}
 
 	private boolean keepScreenOn = false;
-	private static native void native_keep_screen_on(long widget, boolean keepScreenOn);
+	private static native void native_keep_screen_on(@p("GtkWidget *") long widget, boolean keepScreenOn);
 	public void setKeepScreenOn(boolean screenOn) {
 		if (isAttachedToWindow() && keepScreenOn != screenOn)
 			native_keep_screen_on(widget, screenOn);
@@ -2497,7 +2498,7 @@ public class View implements Drawable.Callback {
 
 	public boolean canScrollHorizontally(int direction) { return false; }
 
-	protected native boolean native_getGlobalVisibleRect(long widget, Rect visibleRect);
+	protected native boolean native_getGlobalVisibleRect(@p("GtkWidget *") long widget, Rect visibleRect);
 
 	public boolean getGlobalVisibleRect(Rect visibleRect) {
 		return native_getGlobalVisibleRect(widget, visibleRect);

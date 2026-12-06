@@ -1,5 +1,6 @@
 package android.view.inputmethod;
 
+import android.atl.annotation.p;
 import android.os.IBinder;
 import android.view.View;
 import java.util.ArrayList;
@@ -54,6 +55,6 @@ public class InputMethodManager {
 	}
 
 	private static native long nativeInit();
-	private native boolean nativeShowSoftInput(long im_context, long widget, InputConnection ic, int inputType);
+	private native boolean nativeShowSoftInput(long im_context, @p("GtkWidget *") long widget, InputConnection ic, int inputType);
 	private native void nativeHideSoftInput(long im_context);
 }

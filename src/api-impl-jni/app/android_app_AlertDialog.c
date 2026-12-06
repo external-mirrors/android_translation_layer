@@ -38,9 +38,9 @@ static void activate_cb(GtkListView *list, guint position, gpointer user_data)
 		(*env)->ExceptionDescribe(env);
 }
 
-JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeConstruct(JNIEnv *env, jobject this, jlong ptr, jlong button_positive_ptr, jlong button_negative_ptr, jlong button_neutral_ptr)
+JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeConstruct(JNIEnv *env, jobject this, GtkWindow *dialog,
+                                                                    GtkWidget *button_positive, GtkWidget *button_negative, GtkWidget *button_neutral)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
 	GtkBox *content_area = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 1));
 
 	GtkLabel *label = GTK_LABEL(gtk_label_new(NULL));
@@ -58,16 +58,15 @@ JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeConstruct(JNIEnv *env,
 	gtk_box_append(content_area, GTK_WIDGET(list));
 	g_object_set_data_full(G_OBJECT(dialog), "list", g_object_ref(list), g_object_unref);
 
-	gtk_box_append(content_area, gtk_widget_get_parent(GTK_WIDGET(_PTR(button_positive_ptr))));
-	gtk_box_append(content_area, gtk_widget_get_parent(GTK_WIDGET(_PTR(button_negative_ptr))));
-	gtk_box_append(content_area, gtk_widget_get_parent(GTK_WIDGET(_PTR(button_neutral_ptr))));
+	gtk_box_append(content_area, gtk_widget_get_parent(button_positive));
+	gtk_box_append(content_area, gtk_widget_get_parent(button_negative));
+	gtk_box_append(content_area, gtk_widget_get_parent(button_neutral));
 
 	gtk_window_set_child(dialog, GTK_WIDGET(content_area));
 }
 
-JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeSetMessage(JNIEnv *env, jobject this, jlong ptr, jstring message)
+JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeSetMessage(JNIEnv *env, jobject this, GtkWindow *dialog, jstring message)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
 	GtkLabel *label = g_object_get_data(G_OBJECT(dialog), "label");
 	const char *nativeMessage = message ? (*env)->GetStringUTFChars(env, message, NULL) : NULL;
 	gtk_label_set_text(label, nativeMessage);
@@ -75,9 +74,8 @@ JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeSetMessage(JNIEnv *env
 		(*env)->ReleaseStringUTFChars(env, message, nativeMessage);
 }
 
-JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeSetItems(JNIEnv *env, jobject this, jlong ptr, jobjectArray items, jobject on_click)
+JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeSetItems(JNIEnv *env, jobject this, GtkWindow *dialog, jobjectArray items, jobject on_click)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
 	GtkListView *list = g_object_get_data(G_OBJECT(dialog), "list");
 
 	GListStore *store = g_list_store_new(list_entry_get_type());
@@ -94,12 +92,11 @@ JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeSetItems(JNIEnv *env, 
 	g_object_set_data(G_OBJECT(list), "on_click", _REF(on_click));
 }
 
-JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeSetView(JNIEnv *env, jobject this, jlong ptr, jlong widget_ptr)
+JNIEXPORT void JNICALL Java_android_app_AlertDialog_nativeSetView(JNIEnv *env, jobject this, GtkWindow *dialog, GtkWidget *widget)
 {
-	GtkWindow *dialog = GTK_WINDOW(_PTR(ptr));
-	GtkWidget *widget = gtk_widget_get_parent(GTK_WIDGET(_PTR(widget_ptr)));
 	GtkWidget *content_area = gtk_window_get_child(dialog);
+	GtkWidget *widget_wrapper = gtk_widget_get_parent(widget);
 	GtkWidget *label = g_object_get_data(G_OBJECT(dialog), "label");
 
-	gtk_widget_insert_after(widget, content_area, label);
+	gtk_widget_insert_after(widget_wrapper, content_area, label);
 }

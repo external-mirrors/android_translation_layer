@@ -1,5 +1,6 @@
 package android.widget;
 
+import android.atl.annotation.p;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
@@ -37,11 +38,11 @@ public class Button extends TextView {
 	}
 
 	@Override
-	protected native long native_constructor(Context context, AttributeSet attrs);
-	public native void native_setText(long widget, String text);
+	protected native @p("GtkWidget *") long native_constructor(Context context, AttributeSet attrs);
+	public native void native_setText(@p("GtkWidget *") long widget, String text);
 	@Override
-	protected native void nativeSetOnClickListener(long widget);
-	protected native void native_setCompoundDrawables(long widget, long paintable);
+	protected native void nativeSetOnClickListener(@p("GtkWidget *") long widget);
+	protected native void native_setCompoundDrawables(@p("GtkWidget *") long widget, long paintable);
 
 	@Override
 	public boolean onTouchEvent(MotionEvent event) {

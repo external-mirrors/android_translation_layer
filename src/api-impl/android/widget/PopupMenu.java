@@ -17,6 +17,7 @@
 package android.widget;
 
 import android.atl.annotation.Export;
+import android.atl.annotation.p;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -47,7 +48,7 @@ public class PopupMenu {
 	private OnMenuItemClickListener mMenuItemClickListener;
 	private OnDismissListener mOnDismissListener;
 	private OnTouchListener mDragListener;
-	private long popover;
+	private @p("GtkWidget *") long popover;
 	private MenuImpl menu;
 
 	/**
@@ -132,8 +133,8 @@ public class PopupMenu {
 	protected native void native_insertItem(long menu, int position, String item, int id);
 	protected native void native_insertSubmenu(long menu, int position, String item, long submenu);
 	protected native void native_removeItem(long menu, int position);
-	protected native long native_buildPopover(long menu);
-	protected native void native_show(long popover, long anchor);
+	protected native @p("GtkWidget *") long native_buildPopover(long menu);
+	protected native void native_show(@p("GtkWidget *") long popover, @p("GtkWidget *") long anchor);
 
 	// callback from native code
 	@Export
