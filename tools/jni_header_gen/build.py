@@ -118,4 +118,5 @@ wrapper_file.close()
 os.chmod(wrapper_file_path, 0o755)
 
 # compile the tool
-subprocess.run(["javac", "-d", out_dir, "-cp", deps_system_classpath+deps_vendored_classpath] + srcs, cwd=script_dir+"/src/")
+res = subprocess.run(["javac", "-d", out_dir, "-cp", deps_system_classpath+deps_vendored_classpath] + srcs, cwd=script_dir+"/src/")
+exit(res.returncode)
