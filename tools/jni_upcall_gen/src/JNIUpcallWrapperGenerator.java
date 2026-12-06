@@ -202,6 +202,8 @@ public class JNIUpcallWrapperGenerator {
 			Path _destPath = Path.of(destPath);
 			if (Files.notExists(_destPath) || Files.mismatch(tempPath, _destPath) != -1)
 				Files.move(tempPath, _destPath, StandardCopyOption.REPLACE_EXISTING);
+			else
+				Files.delete(tempPath);
 		}
 	}
 
@@ -316,7 +318,7 @@ public class JNIUpcallWrapperGenerator {
 						else if (annotation.values.size() == 2 && annotation.values.get(0).equals("value"))
 							exportedName = (String)annotation.values.get(1);
 						else
-							throw new AssertionError("method " + className + m.name + " has an invalid Export annotation (annotation.values: " + annotation.values + ")");
+							throw new AssertionError("method " + className + "." + m.name + " has an invalid Export annotation (annotation.values: " + annotation.values + ")");
 
 						if (overloadCounts.get(m.name) > 1 && exportedName == null) {
 							System.err.println("error: method " + className + m.name + " has multiple overloaded variants that are all exported, "
