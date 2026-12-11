@@ -1287,16 +1287,13 @@ public class View implements Drawable.Callback {
 	private OnTouchListener on_touch_listener = null;
 
 	@Export
-	public boolean onTouchEventInternal(MotionEvent event, boolean handle_gestures) {
+	public boolean onTouchEventInternal(MotionEvent event) {
 		boolean handled = false;
 		if (on_touch_listener != null)
 			handled = on_touch_listener.onTouch(this, event);
 
 		if (!handled)
 			handled = onTouchEvent(event);
-
-		if (handle_gestures && !handled && event.getAction() == MotionEvent.ACTION_UP)
-			handled = performClick();
 
 		return handled;
 	}

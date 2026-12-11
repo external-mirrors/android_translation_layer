@@ -47,7 +47,6 @@ GPtrArray *pointer_indices = NULL;
 
 gpointer canceled_event = NULL;
 WrapperWidget *cancel_triggerer = NULL;
-int canceled_action = 0;
 
 static struct pointer pointers[MAX_POINTERS] = {};
 
@@ -84,13 +83,10 @@ bool view_dispatch_motionevent(JNIEnv *env, WrapperWidget *wrapper, GtkPropagati
 	int ret;
 
 	jobject this = wrapper->jobj;
-	bool is_synthetic = event == motion_event;
 
 	if (cancel_triggerer == wrapper) { // cancel done
 		canceled_event = NULL;
 		cancel_triggerer = NULL;
-		if (is_synthetic)
-			_SET_INT_FIELD(motion_event, "action", canceled_action);
 	}
 
 	if (wrapper->custom_dispatch_touch) {
@@ -116,14 +112,10 @@ bool view_dispatch_motionevent(JNIEnv *env, WrapperWidget *wrapper, GtkPropagati
 			// store the event that was canceled and let it propagate to the child widgets
 			canceled_event = event;
 			cancel_triggerer = wrapper;
-			if (is_synthetic) {
-				canceled_action = _GET_INT_FIELD(motion_event, "action");
-				_SET_INT_FIELD(motion_event, "action", ACTION_CANCEL);
-			}
 		}
 		ret = false;
 	} else {
-		ret = J__View__onTouchEventInternal(env, this, motion_event, (jboolean)is_synthetic);
+		ret = J__View__onTouchEventInternal(env, this, motion_event);
 	}
 
 	if ((*env)->ExceptionCheck(env))
