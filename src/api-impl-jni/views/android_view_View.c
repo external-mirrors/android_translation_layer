@@ -617,8 +617,8 @@ JNIEXPORT void JNICALL Java_android_view_View_native_1setVisibility(JNIEnv *env,
 
 	atl_safe_gtk_widget_set_visible(wrapper, visibility != android_view_View_GONE);
 	gtk_widget_set_opacity(wrapper, (visibility != android_view_View_INVISIBLE) * alpha);
-	if (!JAVA_IS_WIDGET(widget))
-		gtk_widget_set_sensitive(wrapper, sensitive && visibility != android_view_View_INVISIBLE && alpha != 0.0f);
+	// visible Java widgets always need to be sensitive, because GTKs sensitivity applies recursively to all child widgets unlike setEnabled() on AOSP
+	gtk_widget_set_sensitive(wrapper, (sensitive || JAVA_IS_WIDGET(widget)) && visibility != android_view_View_INVISIBLE && alpha != 0.0f);
 }
 
 JNIEXPORT jlong JNICALL Java_android_view_View_native_1constructor(JNIEnv *env, jobject this, jobject context, jobject attrs)
