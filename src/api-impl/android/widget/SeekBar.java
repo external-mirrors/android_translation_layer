@@ -3,6 +3,7 @@ package android.widget;
 import android.atl.annotation.Export;
 import android.content.Context;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 
 public class SeekBar extends AbsSeekBar {
 
@@ -22,6 +23,11 @@ public class SeekBar extends AbsSeekBar {
 	protected native void native_setMax(long widget, int max);
 	@Override
 	public void native_setIndeterminate(boolean indeterminate) {}
+
+	@Override
+	public boolean onTouchEvent(MotionEvent event) {
+		return native_gtkEventPropagation();
+	}
 
 	@Override
 	public void setMax(int max) {
