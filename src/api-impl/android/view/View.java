@@ -1082,6 +1082,9 @@ public class View implements Drawable.Callback {
 			visibility = VISIBILITY_FLAGS[a.getInt(com.android.internal.R.styleable.View_visibility, 0)];
 			native_setVisibility(widget, visibility, alpha, atl_enabled);
 		}
+		if (a.hasValue(com.android.internal.R.styleable.View_clickable)) {
+			clickable = a.getBoolean(com.android.internal.R.styleable.View_clickable, true);
+		}
 
 		if (a.hasValue(com.android.internal.R.styleable.View_minWidth))
 			minWidth = a.getDimensionPixelSize(com.android.internal.R.styleable.View_minWidth, 0);

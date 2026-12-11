@@ -45,7 +45,10 @@ public class Button extends TextView {
 
 	@Override
 	public boolean onTouchEvent(MotionEvent event) {
-		return native_gtkEventPropagation();
+		if (isClickable())
+			return native_gtkEventPropagation();
+		else
+			return false;
 	}
 
 	@Override
