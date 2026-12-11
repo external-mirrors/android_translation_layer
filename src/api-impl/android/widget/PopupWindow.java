@@ -82,6 +82,7 @@ public class PopupWindow {
 		contentView = view;
 		if (contentView != null) {
 			contentView.setBackground(getBackground());
+			contentView.native_registerTouchEventPropagation(contentView.widget);
 		}
 		native_setContentView(popover, view == null ? 0 : view.widget);
 	}

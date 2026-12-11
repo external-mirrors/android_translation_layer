@@ -1393,7 +1393,7 @@ public class View implements Drawable.Callback {
 	/* should be called from onTouchEvent() of GtkWidget implementations */
 	protected native boolean native_gtkEventPropagation();
 	/* used by the DecorView to register a GtkEventController and wire it to dispatchTouchEvent() */
-	protected native void native_registerTouchEventPropagation(long widget);
+	public native void native_registerTouchEventPropagation(long widget);
 
 	// --- stubs
 
