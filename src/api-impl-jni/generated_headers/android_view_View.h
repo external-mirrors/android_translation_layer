@@ -248,10 +248,10 @@ JNIEXPORT jlong JNICALL Java_android_view_View_native_1constructor
 /*
  * Class:     android_view_View
  * Method:    native_setLayoutParams
- * Signature: (JIIIFIIII)V
+ * Signature: (JIIIIII)V
  */
 JNIEXPORT void JNICALL Java_android_view_View_native_1setLayoutParams
-  (JNIEnv *, jobject, jlong, jint, jint, jint, jfloat, jint, jint, jint, jint);
+  (JNIEnv *, jobject, jlong, jint, jint, jint, jint, jint, jint);
 
 /*
  * Class:     android_view_View

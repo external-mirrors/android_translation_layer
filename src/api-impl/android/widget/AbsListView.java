@@ -5144,7 +5144,7 @@ public abstract class AbsListView extends AdapterView<ListAdapter> implements Te
 		}
 
 		public LayoutParams(ViewGroup.LayoutParams source) {
-			super(source.width, source.height, source.weight);
+			super(source.width, source.height);
 		}
 	}
 

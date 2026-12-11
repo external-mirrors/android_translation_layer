@@ -1320,7 +1320,7 @@ public class Gallery extends AbsSpinner implements GestureDetector.OnGestureList
 		}
 
 		public LayoutParams(ViewGroup.LayoutParams source) {
-			super(source.width, source.height, source.weight);
+			super(source.width, source.height);
 		}
 	}
 }

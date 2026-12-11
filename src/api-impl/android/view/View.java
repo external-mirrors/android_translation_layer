@@ -1247,10 +1247,6 @@ public class View implements Drawable.Callback {
 		}
 		params.resolveLayoutDirection(getLayoutDirection());
 
-		int gravity = params.gravity;
-		if (gravity == -1 && parent instanceof View)
-			gravity = ((View)parent).gravity;
-
 		int leftMargin = 0;
 		int topMargin = 0;
 		int rightMargin = 0;
@@ -1262,7 +1258,7 @@ public class View implements Drawable.Callback {
 			bottomMargin = ((ViewGroup.MarginLayoutParams)params).bottomMargin;
 		}
 
-		native_setLayoutParams(widget, params.width, params.height, gravity, params.weight, leftMargin, topMargin, rightMargin, bottomMargin);
+		native_setLayoutParams(widget, params.width, params.height, leftMargin, topMargin, rightMargin, bottomMargin);
 
 		layout_params = params;
 	}
@@ -1369,7 +1365,7 @@ public class View implements Drawable.Callback {
 	}
 
 	protected native long native_constructor(Context context, AttributeSet attrs); // will create a custom GtkWidget with a custom drawing function
-	public native void native_setLayoutParams(long widget, int width, int height, int gravity, float weight, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
+	public native void native_setLayoutParams(long widget, int width, int height, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 	protected native void native_destructor(long widget);
 	/**
 	 * We decide between simple widgets which handles MEASURE_SPEC_AT_MOST the same way as
