@@ -20,6 +20,8 @@ import java.util.function.Predicate;
 
 public abstract class ContentProvider {
 
+	public interface PipeDataWriter {}
+
 	static final HashMap<String, ATLProvider> atl_providers = new HashMap<>();
 
 	@Export
