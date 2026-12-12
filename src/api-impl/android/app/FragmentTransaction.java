@@ -81,7 +81,5 @@ public class FragmentTransaction {
 		}
 		fragment.onViewCreated(fragment.view, null);
 		fragment.onActivityCreated(null);
-		fragment.onStart();
-		fragment.onResume();
 	}
 }
